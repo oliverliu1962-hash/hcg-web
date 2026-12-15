@@ -1,6 +1,6 @@
 // HCG Web offline support: keeps a copy of the page so the checks work without internet.
 // Change VERSION whenever index.html changes, so phones pick up the new page.
-const VERSION = "hcg-web-0.2";
+const VERSION = "hcg-web-0.2.1";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

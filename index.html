@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HCG">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>HCG Web · Holistic Cybersecurity Guardian</title>
 <meta name="description" content="Free security checks for phones and computers: scam messages (SMS/LINE), fake links, phishing emails, a phone safety check and a security self-check. Runs entirely in your browser.">
 <style>
@@ -53,10 +53,10 @@ table.kv{border-collapse:collapse;font-size:14px;width:100%}table.kv td{padding:
 .cmp{width:100%;border-collapse:collapse;font-size:14px}.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}.cmp td:first-child,.cmp th:first-child{text-align:left}
 .notice{background:#fff8e6;border:1px solid #f3d27a;border-radius:10px;padding:12px 14px;font-size:14px}
 footer{text-align:center;color:#98a2b3;font-size:12px;padding:10px 16px 30px}
-header{padding-top:max(22px,env(safe-area-inset-top))}
+header{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
 nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 @media(max-width:560px){.q{flex-direction:column}.btn{width:100%}
- header{padding:14px 12px 0;padding-top:max(14px,env(safe-area-inset-top))}header h1{font-size:18px}header p{font-size:12.5px;margin-bottom:10px}
+ header{padding:14px 12px 0;padding-top:calc(env(safe-area-inset-top,0px) + 34px)}header h1{font-size:18px}header p{font-size:12.5px;margin-bottom:10px}
  nav button{padding:10px 11px;font-size:13.5px}main{padding:14px 10px 30px}.card{padding:15px 14px}
  input[type=text],textarea{font-size:16px}.banner{font-size:15.5px}.q .opts{width:100%}.q .opts button{flex:1;padding:9px}
  .cmp{font-size:12.5px}}
@@ -202,7 +202,7 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
   HCG 檢查常見的警訊，<b>無法保證找出所有駭客、病毒或詐騙</b>；檢查無異常不代表絕對安全。</div>
 </section>
 </main>
-<footer>Holistic Cybersecurity Guardian · Oliver Projects · HCG Web v0.2<br>For education and self-protection. 僅供教育與自我保護使用。</footer>
+<footer>Holistic Cybersecurity Guardian · Oliver Projects · HCG Web v0.2.1<br>For education and self-protection. 僅供教育與自我保護使用。</footer>
 
 <script>
 "use strict";
