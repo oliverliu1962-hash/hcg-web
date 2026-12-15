@@ -1,7 +1,7 @@
 {
   "name": "HCG Web · Holistic Cybersecurity Guardian",
   "short_name": "HCG",
-  "description": "Free security checks for phones and computers: scam messages, fake links, phishing emails and a phone safety check.",
+  "description": "Free security checks for phones and computers in 10 languages: scam messages, fake links, phishing emails and a phone safety check.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

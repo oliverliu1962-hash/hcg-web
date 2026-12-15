@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="HCG">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>HCG Web · Holistic Cybersecurity Guardian</title>
-<meta name="description" content="Free security checks for phones and computers: scam messages (SMS/LINE), fake links, phishing emails, a phone safety check and a security self-check. Runs entirely in your browser.">
+<meta name="description" content="Free security checks for phones and computers in 10 languages: scam messages (SMS, LINE, WhatsApp), fake links, phishing emails, a phone safety check and a security self-check. Runs entirely in your browser.">
 <style>
 :root{--navy:#14213d;--blue:#1f6feb;--red:#b42318;--orange:#d9480f;--amber:#b98900;--green:#18794e;--grey:#667085;--bg:#f5f6f8;--card:#fff;--ink:#1d2433;--line:#e4e7ec}
 *{box-sizing:border-box}
@@ -55,6 +55,13 @@ table.kv{border-collapse:collapse;font-size:14px;width:100%}table.kv td{padding:
 footer{text-align:center;color:#98a2b3;font-size:12px;padding:10px 16px 30px}
 header{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
 nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+
+.banner .sub{font-size:13px;font-weight:500;opacity:.9}
+.card.list{padding:6px 16px;margin-top:10px}.lh{display:block;margin-top:10px}.gap{margin-top:8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#langSel{background:#24365c;color:#fff;border:1px solid #3d5287;border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;flex-shrink:0;margin-top:2px}
+header{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 @media(max-width:560px){.q{flex-direction:column}.btn{width:100%}
  header{padding:14px 12px 0;padding-top:calc(env(safe-area-inset-top,0px) + 34px)}header h1{font-size:18px}header p{font-size:12.5px;margin-bottom:10px}
  nav button{padding:10px 11px;font-size:13.5px}main{padding:14px 10px 30px}.card{padding:15px 14px}
@@ -64,597 +71,112 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 </head>
 <body>
 <header><div class="wrap">
-  <h1>🛡️ Holistic Cybersecurity Guardian · HCG Web</h1>
-  <p>Free security checks for phones &amp; computers · 手機與電腦免費資安檢查 · Runs in your browser; nothing is uploaded. 資料不會上傳。</p>
+  <div class="top"><h1>🛡️ <span data-t="title"></span></h1>
+    <select id="langSel" aria-label="Language"></select></div>
+  <p data-t="tagline"></p>
 </div>
 <nav id="nav">
-  <button data-s="msg" class="on">💬 Message 訊息</button>
-  <button data-s="link">🔗 Link 網址</button>
-  <button data-s="mail">✉️ Email 郵件</button>
-  <button data-s="phone">📱 Phone 手機</button>
-  <button data-s="self">✅ Self-check 自我檢查</button>
-  <button data-s="cmds">💻 Commands 指令</button>
-  <button data-s="about">⭐ Full version 完整版</button>
+  <button data-s="msg" class="on" data-t="tab_msg"></button>
+  <button data-s="link" data-t="tab_link"></button>
+  <button data-s="mail" data-t="tab_mail"></button>
+  <button data-s="phone" data-t="tab_phone"></button>
+  <button data-s="self" data-t="tab_self"></button>
+  <button data-s="cmds" data-t="tab_cmds"></button>
+  <button data-s="about" data-t="tab_about"></button>
 </nav></header>
 
 <main>
-<!-- ============ MESSAGE ============ -->
 <section id="msg" class="on">
   <div class="card">
-    <h2>Is this message a scam? 這則訊息是詐騙嗎？</h2>
-    <div class="muted">Copy the whole SMS, LINE, WhatsApp or Messenger message and paste it here, <b>without clicking its links</b>.
-    Long-press the message → Copy. 長按訊息→複製，貼到下方（先不要點連結）。</div>
-    <textarea id="msgIn" style="min-height:130px" placeholder="例：【遠通電收】您有一筆通行費逾期未繳，請於今日內點擊 https://... 繳納，逾期將加收罰鍰。"></textarea>
-    <div class="row"><button class="btn" id="msgBtn">Check 檢查</button>
-      <button class="btn ghost" id="msgPaste">Paste 貼上</button>
-      <button class="btn ghost" onclick="demoMsg()">Try an example 範例</button></div>
+    <h2 data-t="msg_h"></h2>
+    <div class="muted" data-t="msg_intro"></div>
+    <textarea id="msgIn" style="min-height:130px" data-tph="msg_ph"></textarea>
+    <div class="row"><button class="btn" id="msgBtn" data-t="btn_check"></button>
+      <button class="btn ghost" id="msgPaste" data-t="btn_paste"></button>
+      <button class="btn ghost" id="msgDemo" data-t="btn_example"></button></div>
     <div id="msgOut"></div>
   </div>
-  <div class="card"><h3>Three rules that stop most scams 三個原則擋下大部分詐騙</h3>
-    <div class="f"><span class="t">1. Never share a verification code (OTP) 驗證碼絕不給別人</span>
-      <div class="d">Not to the bank, the police, a shop or a friend. Anyone asking for it is taking over your account. 任何人要驗證碼都是要盜用帳號。</div></div>
-    <div class="f"><span class="t">2. Don't pay or log in through a link in a message 不從訊息連結付款或登入</span>
-      <div class="d">Open the official app, or type the address yourself. 請開官方 App 或自行輸入網址。</div></div>
-    <div class="f"><span class="t">3. Check by calling a number you already know 用已知電話查證</span>
-      <div class="d">Taiwan anti-fraud hotline 反詐騙專線：<b>165</b>. Real Taiwan government texts come from <b>111</b> and start with the last 3 digits of your phone number and the agency's name. 政府簡訊來自 111，開頭有您手機末三碼與機關名稱。</div></div>
+  <div class="card"><h3 data-t="rules_h"></h3>
+    <div class="f"><span class="t" data-t="rule1_t"></span><div class="d" data-t="rule1_d"></div></div>
+    <div class="f"><span class="t" data-t="rule2_t"></span><div class="d" data-t="rule2_d"></div></div>
+    <div class="f"><span class="t" data-t="rule3_t"></span><div class="d" data-t="rule3_d"></div></div>
   </div>
 </section>
 
-<!-- ============ PHONE CHECK ============ -->
-<section id="phone">
-  <div class="card">
-    <h2>Phone safety check 手機安全檢查</h2>
-    <div class="muted">A web page cannot look inside your phone, so this check walks you through the settings that matter most. Open Settings next to this page and answer each question.
-    網頁無法檢查手機內部，請對照「設定」逐題回答。Nothing is saved or sent. 資料不會儲存或傳送。</div>
-    <div class="os" style="margin-top:12px" id="phoneBar">
-      <button data-p="ios">iPhone / iPad</button><button data-p="android">Android</button></div>
-    <div id="pqs"></div>
-    <div id="phoneOut"></div>
-  </div>
-  <div class="card"><h3>Put HCG on your home screen 加到主畫面</h3>
-    <div class="muted"><b>iPhone (Safari):</b> tap Share <b>⎋</b> → <b>Add to Home Screen</b>. 分享 → 加入主畫面。<br>
-    <b>Android (Chrome):</b> tap <b>⋮</b> → <b>Add to Home screen</b> or <b>Install app</b>. ⋮ → 加到主畫面／安裝應用程式。<br>
-    HCG then opens like an app and the checks work even without internet. 之後可像 App 一樣開啟，離線也能使用檢查功能。</div></div>
-</section>
-
-<!-- ============ LINK ============ -->
 <section id="link">
   <div class="card">
-    <h2>Is this link real? 這個網址是真的嗎？</h2>
-    <div class="muted">Paste a link from an SMS, LINE or email, <b>without opening it</b>. 請貼上網址（先不要點開）。</div>
+    <h2 data-t="link_h"></h2>
+    <div class="muted" data-t="link_intro"></div>
     <input type="text" id="urlIn" placeholder="https://..." autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:10px">
-    <div class="row"><button class="btn" id="urlBtn">Check 檢查</button>
-      <button class="btn ghost" onclick="demoUrl()">Try an example 範例</button></div>
+    <div class="row"><button class="btn" id="urlBtn" data-t="btn_check"></button>
+      <button class="btn ghost" id="urlDemo" data-t="btn_example"></button></div>
     <div id="urlOut"></div>
   </div>
-  <div class="card"><h3>How to read a web address 如何判斷網址</h3>
-    <div class="muted">The real owner is the part just before the first <b>/</b>, read from the right:
-    <code>https://www.ctbcbank.com.verify-acct.xyz/login</code> belongs to <b>verify-acct.xyz</b>, not the bank.
-    真正的網域是第一個「/」之前、從右邊數過來的部分。Compare it letter by letter with the official name (twcert ≠ twecrt, paypal ≠ paypa1).</div></div>
+  <div class="card"><h3 data-t="link_tip_h"></h3><div class="muted" data-t="link_tip_d"></div></div>
 </section>
 
-<!-- ============ EMAIL ============ -->
 <section id="mail">
   <div class="card">
-    <h2>Is this email phishing? 這封信是釣魚郵件嗎？</h2>
-    <div class="muted">Best: drop the saved email file (.eml) here, or paste the <b>full original source</b> (Gmail: ⋮ → Show original; Outlook.com: ⋯ → View → View message source).
-    Pasting only the visible text also works, but sender checks need the source.
-    最好上傳 .eml 檔，或貼上「原始郵件」內容。</div>
-    <textarea id="mailIn" placeholder="Received: ...&#10;From: ...&#10;Subject: ...&#10;&#10;(or drop an .eml file here)"></textarea>
-    <div class="row"><button class="btn" id="mailBtn">Check 檢查</button>
-      <label class="btn ghost" style="font-weight:600">Open .eml file…<input type="file" id="mailFile" accept=".eml,.txt,message/rfc822" hidden></label>
-      <button class="btn ghost" onclick="demoMail()">Try an example 範例</button></div>
+    <h2 data-t="mail_h"></h2>
+    <div class="muted" data-t="mail_intro"></div>
+    <textarea id="mailIn" placeholder="Received: ...&#10;From: ...&#10;Subject: ...&#10;&#10;(.eml)"></textarea>
+    <div class="row"><button class="btn" id="mailBtn" data-t="btn_check"></button>
+      <label class="btn ghost" style="font-weight:600"><span data-t="btn_eml"></span><input type="file" id="mailFile" accept=".eml,.txt,message/rfc822" hidden></label>
+      <button class="btn ghost" id="mailDemo" data-t="btn_example"></button></div>
     <div id="mailOut"></div>
   </div>
 </section>
 
-<!-- ============ SELF CHECK ============ -->
+<section id="phone">
+  <div class="card">
+    <h2 data-t="phone_h"></h2>
+    <div class="muted" data-t="phone_intro"></div>
+    <div class="os" style="margin-top:12px" id="phoneBar"><button data-p="ios">iPhone / iPad</button><button data-p="android">Android</button></div>
+    <div id="pqs"></div>
+    <div id="phoneOut"></div>
+  </div>
+  <div class="card"><h3 data-t="home_h"></h3><div class="muted" data-t="home_d"></div></div>
+</section>
+
 <section id="self">
   <div class="card">
-    <h2>10-question security self-check 十題資安自我檢查</h2>
-    <div class="muted">Answer honestly. Nothing is saved or sent. 據實回答，資料不會儲存或傳送。</div>
+    <h2 data-t="self_h"></h2>
+    <div class="muted" data-t="self_intro"></div>
     <div id="qs" style="margin-top:8px"></div>
     <div id="selfOut"></div>
   </div>
 </section>
 
-<!-- ============ COMMANDS ============ -->
 <section id="cmds">
   <div class="card">
-    <h2>Check your own computer by hand 自己動手檢查電腦</h2>
-    <div class="muted">A web page cannot look inside your computer, so here are the commands HCG itself uses. Run them yourself and look for names you don't recognise.
-    網頁無法檢查您的電腦，以下是 HCG 使用的檢查指令，可自行執行。The HCG user version runs all of these automatically and explains the results.</div>
-    <div class="os" style="margin-top:12px" id="osBar">
-      <button data-os="win" class="on">Windows</button><button data-os="mac">macOS</button><button data-os="linux">Linux</button></div>
+    <h2 data-t="cmds_h"></h2>
+    <div class="muted" data-t="cmds_intro"></div>
+    <div class="os" style="margin-top:12px" id="osBar"><button data-os="win" class="on">Windows</button><button data-os="mac">macOS</button><button data-os="linux">Linux</button></div>
     <div id="cmdList"></div>
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
 <section id="about">
-  <div class="card">
-    <h2>HCG versions HCG 版本</h2>
-    <table class="cmp">
-      <tr><th></th><th>Web<br><span class="muted">免費網頁版</span></th><th>User version<br><span class="muted">使用者版</span></th></tr>
-      <tr><td>Scam message checker (SMS, LINE) 詐騙訊息檢查</td><td>✅</td><td>✅</td></tr>
-      <tr><td>Fake-link checker 網址檢查</td><td>✅</td><td>✅</td></tr>
-      <tr><td>Phishing email checker 郵件檢查</td><td>✅</td><td>✅</td></tr>
-      <tr><td>Security self-check 自我檢查</td><td>✅</td><td>✅</td></tr>
-      <tr><td>Phone safety check (iPhone, Android) 手機安全檢查</td><td>✅</td><td>✅</td></tr>
-      <tr><td>Scans your computer automatically 自動掃描電腦</td><td>–</td><td>✅</td></tr>
-      <tr><td>Finds remote-control tools (AnyDesk, ManageEngine…) 遠端控制軟體</td><td>–</td><td>✅</td></tr>
-      <tr><td>Hidden start-up programs &amp; scheduled tasks 隱藏啟動程式</td><td>–</td><td>✅</td></tr>
-      <tr><td>Suspicious network connections 可疑連線</td><td>–</td><td>✅</td></tr>
-      <tr><td>Antivirus, firewall, account settings 防毒/防火牆/帳號設定</td><td>–</td><td>✅</td></tr>
-      <tr><td>Report with what to do 處理建議報告</td><td>–</td><td>✅</td></tr>
-      <tr><td>Guided fixes with undo 引導修復（可復原）</td><td>–</td><td>✅</td></tr>
-      <tr><td>Works on 適用</td><td>any phone or computer browser</td><td>Windows · macOS · Linux</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h3>Get the user version 取得使用者版</h3>
-    <div>Email <b><a href="mailto:oliverliu.projects@gmail.com?subject=HCG%20user%20version">oliverliu.projects@gmail.com</a></b>. Each copy is activated with a personal product key.
-    For on-site help (company or home), ask about an HCG check-up by Oliver Projects.
-    請來信索取；每份使用者版以個人產品金鑰啟用。</div>
-  </div>
-  <div class="notice"><b>Honest limits 誠實說明：</b> HCG looks for common warning signs. It <b>cannot find every hacker, virus or scam</b>, and a clean result is not a guarantee.
-  Keep your antivirus and updates on, and when in doubt, call the company using a number you already know.
-  HCG 檢查常見的警訊，<b>無法保證找出所有駭客、病毒或詐騙</b>；檢查無異常不代表絕對安全。</div>
+  <div class="card"><h2 data-t="about_h"></h2><table class="cmp" id="cmp"></table></div>
+  <div class="card"><h3 data-t="get_h"></h3><div id="getD"></div></div>
+  <div class="notice" data-t="limits"></div>
 </section>
 </main>
-<footer>Holistic Cybersecurity Guardian · Oliver Projects · HCG Web v0.2.1<br>For education and self-protection. 僅供教育與自我保護使用。</footer>
+<footer>Holistic Cybersecurity Guardian · Oliver Projects · HCG Web v0.3<br><span data-t="footer"></span></footer>
 
-<script>
-"use strict";
-/* ===================== knowledge (same as the HCG app) ===================== */
-const PROTECTED = ["google.com","gmail.com","microsoft.com","outlook.com","office.com","live.com","apple.com","icloud.com",
-"paypal.com","amazon.com","facebook.com","line.me","dhl.com","fedex.com","post.gov.tw","gov.tw","twcert.org.tw","ctbcbank.com",
-"cathaybk.com.tw","esunbank.com.tw","fubon.com","taishinbank.com.tw","megabank.com.tw","firstbank.com.tw","landbank.com.tw",
-"bot.com.tw","sinopac.com","momoshop.com.tw","shopee.tw","pchome.com.tw","ebwise.com","google.com.tw","googleapis.com",
-"googleusercontent.com","gstatic.com","youtube.com","microsoftonline.com","office365.com","sharepoint.com","windows.net","msn.com",
-"bing.com","apple.com.cn","paypal.me","amazon.co.jp","amazonaws.com","fb.com","line-apps.com","ctbcbank.com.tw","esunbank.com",
-"fubon.com.tw","165.npa.gov.tw","t-cat.com.tw","fetc.net.tw","family.com.tw","7-11.com.tw","hct.com.tw","kerrytj.com","pelican.com.tw","ups.com","usps.com","tw-taxi.com","netflix.com","instagram.com","whatsapp.com","yahoo.com","chase.com","hsbc.com","citibank.com"];
-const MULTI = new Set(["com.tw","org.tw","gov.tw","edu.tw","net.tw","idv.tw","co.uk","org.uk","ac.uk","gov.uk","com.au","net.au",
-"org.au","co.jp","ne.jp","or.jp","ac.jp","com.cn","net.cn","org.cn","com.hk","org.hk","com.sg","com.my","co.kr","or.kr","com.br",
-"co.nz","co.in","co.za","com.mx","com.es","co.th","com.vn"]);
-const SHORT = new Set(["bit.ly","tinyurl.com","t.co","goo.gl","reurl.cc","pse.is","lihi.cc","lihi1.cc","is.gd","ow.ly","cutt.ly",
-"rebrand.ly","shorturl.at","tiny.cc","buff.ly","s.id","t.ly","rb.gy","lin.ee"]);
-const RISKY_TLD = new Set(["top","xyz","click","tk","shop","buzz","icu","cyou","rest","monster","work","link","zip","mov","gq","ml",
-"cf","ga","sbs","cfd","live","online"]);
-const RISKY_ATT = new Set([".exe",".scr",".bat",".cmd",".com",".pif",".js",".jse",".vbs",".vbe",".wsf",".hta",".ps1",".lnk",".iso",
-".img",".vhd",".msi",".jar",".docm",".xlsm",".pptm",".one",".html",".htm",".svg"]);
-const URGENT = ["urgent","immediately","within 24 hours","account suspended","account will be closed","verify your account",
-"unusual activity","password expires","confirm your identity","payment failed","invoice attached","wire transfer","gift card",
-"緊急","立即","24小時內","24 小時內","帳戶即將凍結","帳戶凍結","停用","驗證您的帳戶","異常登入","密碼即將到期","請盡速","點擊連結",
-"退款","中獎","補件","包裹無法投遞"];
-const WEIGHT = {CRITICAL:60,HIGH:30,MEDIUM:15,LOW:5,INFO:0};
-const ORDER = {CRITICAL:0,HIGH:1,MEDIUM:2,LOW:3,INFO:4};
-const COLOR = {CRITICAL:"#b42318",HIGH:"#d9480f",MEDIUM:"#b98900",LOW:"#3b6fb6",INFO:"#667085"};
-
-const F = (severity,title,detail="",evidence=[],rec="") => ({severity,title,detail,evidence,rec});
-
-/* ===================== punycode decode (RFC 3492) ===================== */
-function punyDecode(label){
-  const base=36,tmin=1,tmax=26,skew=38,damp=700;let n=128,i=0,bias=72;const out=[];
-  let b=label.lastIndexOf("-");if(b<0)b=0;for(let j=0;j<b;j++)out.push(label.charCodeAt(j));
-  const adapt=(d,np,first)=>{d=first?Math.floor(d/damp):d>>1;d+=Math.floor(d/np);let k=0;while(d>455){d=Math.floor(d/35);k+=base}return k+Math.floor(36*d/(d+skew))};
-  for(let idx=b>0?b+1:0;idx<label.length;){const oldi=i;let w=1;
-    for(let k=base;;k+=base){const c=label.charCodeAt(idx++);const dg=c-48<10?c-22:c-65<26?c-65:c-97<26?c-97:base;
-      if(dg>=base)throw Error("bad");i+=dg*w;const t=k<=bias?tmin:k>=bias+tmax?tmax:k-bias;if(dg<t)break;w*=base-t}
-    bias=adapt(i-oldi,out.length+1,oldi===0);n+=Math.floor(i/(out.length+1));i%=out.length+1;out.splice(i++,0,n)}
-  return String.fromCodePoint(...out);
-}
-function toUnicodeHost(h){return h.split(".").map(l=>l.startsWith("xn--")?(()=>{try{return punyDecode(l.slice(4))}catch(e){return l}})():l).join(".")}
-
-/* ===================== domain logic ===================== */
-function registrable(host){const L=host.replace(/^\.+|\.+$/g,"").toLowerCase().split(".");
-  if(L.length>=3&&MULTI.has(L.slice(-2).join(".")))return L.slice(-3).join(".");return L.slice(-2).join(".")}
-const brand = d => registrable(d).split(".")[0];
-const isOfficial = (h,p) => h===p || h.endsWith("."+p);
-function skeleton(s){s=s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"");
-  [["rn","m"],["vv","w"],["0","o"],["1","l"],["i","l"],["3","e"],["5","s"],["7","t"],["4","a"],["8","b"],["9","g"]].forEach(([a,b])=>{s=s.split(a).join(b)});
-  return s.replace(/-/g,"")}
-function osa(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i]}for(let j=0;j<=b.length;j++)d[0][j]=j;
-  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;
-    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
-    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
-
-function checkDomain(host,ctx="Link"){
-  const out=[];host=host.toLowerCase().replace(/^\.+|\.+$/g,"");if(!host)return out;
-  let shown=host;
-  if(host.includes("xn--")){shown=toUnicodeHost(host);
-    out.push(F("HIGH",`${ctx} uses a disguised (punycode) domain`,`${host} is displayed as "${shown}". Look-alike foreign letters are a classic trick. 偽裝的國際化網域。`,[host]))}
-  else if(/[^\x00-\x7f]/.test(host))out.push(F("HIGH",`${ctx} domain contains non-Latin look-alike letters`,"",[host]));
-  for(const p of PROTECTED)if(isOfficial(host,p)||isOfficial(shown,p))return out;
-  const reg=registrable(shown),label=reg.split(".")[0],tld=reg.split(".").pop(),tokens=new Set(shown.split(/[.\-_]/));
-  for(const p of PROTECTED){const b=brand(p);if(b.length<3||["gov","com","org","post","165"].includes(b))continue;
-    if(tokens.has(b)||(b.length>=5&&shown.includes(b))){
-      out.push(F("HIGH",`${ctx} uses the name "${b}" but is NOT ${p}`,`The real owner of this address is "${reg}". A brand name in front of, or inside, another domain proves nothing. 網址含品牌名稱不代表是官方網站。`,[shown],`Open ${p} yourself (type it, or use the official app). 請自行輸入官方網址或使用官方 App。`));break}
-    if(label.length>=5&&b.length>=5){const dist=osa(label,b),sk=skeleton(label)===skeleton(b);
-      if(sk||dist===1||(dist===2&&b.length>=8)){
-        out.push(F("CRITICAL",`${ctx} domain imitates ${p}`,`"${reg}" differs from the official "${p}" by ${Math.max(dist,1)} character(s)${sk?" (look-alike letters such as rn→m, 1→l, 0→o)":""}. 仿冒網域！`,[shown],`Do not enter anything. The only real site is ${p}. 請勿輸入任何資料。`));break}}}
-  if(RISKY_TLD.has(tld)){out.forEach(f=>{if(f.title.includes("but is NOT"))f.severity="CRITICAL"});
-    out.push(F("MEDIUM",`${ctx} uses a high-risk domain ending .${tld}`,"Cheap endings widely used by scam sites. 詐騙常用的網域結尾。",[shown]))}
-  if(SHORT.has(reg))out.push(F("MEDIUM",`${ctx} is a short link that hides the real destination`,"",[shown],"Expand it first (e.g. checkshorturl.com) or don't click. 短網址會隱藏真正目的地。"));
-  if(/(verify|secure|login|signin|account|update|confirm|wallet|unlock|support|service)[.\-]|[.\-](verify|secure|login|signin|account|update|confirm|wallet|unlock)/.test(shown))
-    out.push(F("LOW",`${ctx} domain uses bait words (verify, secure, login…)`,"",[shown]));
-  if((shown.match(/\./g)||[]).length>=4)out.push(F("LOW",`${ctx} has an unusually long chain of sub-domains`,"",[shown]));
-  return out}
-
-function checkUrl(raw){
-  const out=[];raw=raw.trim();if(!raw)return out;
-  const scheme=(raw.match(/^([a-z][a-z0-9+.\-]*):/i)||[])[1];
-  if(scheme&&!/^https?$/i.test(scheme)){
-    if(/^(javascript|data|vbscript|file)$/i.test(scheme))out.push(F("HIGH",`Link uses a dangerous "${scheme}:" address`,"",[raw.slice(0,200)]));return out}
-  let u;try{u=new URL(/^https?:\/\//i.test(raw)?raw:"http://"+raw)}catch(e){return[F("MEDIUM","This doesn't look like a valid web address","",[raw.slice(0,200)])]}
-  const authority=(raw.replace(/^https?:\/\//i,"").split(/[\/?#]/)[0]);
-  if(authority.includes("@"))out.push(F("CRITICAL","Link hides the real site after an \"@\" sign","In http://bank.com@evil.site the browser goes to evil.site.",[raw.slice(0,200)]));
-  const host=u.hostname.replace(/^\[|\]$/g,"");
-  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||host.includes(":")){out.push(F("HIGH","Link goes to a bare IP address, not a name","Real banks and shops use names, not numbers. 正規網站不會用 IP 位址。",[raw.slice(0,200)]));return out}
-  out.push(...checkDomain(host));
-  const path=(u.pathname+u.search).toLowerCase();
-  if(u.protocol==="http:"&&/login|signin|sign-in|password|verify|account|bank|pay/.test(path+host))
-    out.push(F("MEDIUM","Login/payment-looking page without HTTPS","",[raw.slice(0,200)]));
-  if(/\.(exe|scr|zip|rar|7z|iso|apk|msi|js|vbs|hta|lnk)$/.test(u.pathname.toLowerCase()))
-    out.push(F("HIGH","Link downloads a program or archive","Never install apps from a link in a message. 請勿從訊息連結安裝程式（特別是 .apk）。",[raw.slice(0,200)]));
-  return out}
-
-const score = fs => Math.min(100,fs.reduce((s,f)=>s+WEIGHT[f.severity],0));
-const verdict = s => s>=60?"DANGEROUS":s>=15?"SUSPICIOUS":"LOOKS OK";
-const sortF = fs => fs.sort((a,b)=>ORDER[a.severity]-ORDER[b.severity]);
-
-/* ===================== email parsing ===================== */
-function decodeWords(s){return (s||"").replace(/=\?([^?]+)\?([bqBQ])\?([^?]*)\?=/g,(m,cs,enc,txt)=>{
-  try{let bytes;if(enc.toUpperCase()==="B")bytes=Uint8Array.from(atob(txt),c=>c.charCodeAt(0));
-    else{const t=txt.replace(/_/g," ");const arr=[];for(let i=0;i<t.length;i++){if(t[i]==="="&&/^[0-9a-f]{2}$/i.test(t.substr(i+1,2))){arr.push(parseInt(t.substr(i+1,2),16));i+=2}else arr.push(t.charCodeAt(i))}bytes=Uint8Array.from(arr)}
-    return new TextDecoder(cs.toLowerCase()).decode(bytes)}catch(e){return m}}).replace(/\?=\s+=\?/g,"?==?")}
-function splitHead(text){const i=text.search(/\n\s*\n/);return i<0?[text,""]:[text.slice(0,i),text.slice(i).replace(/^\s*\n/,"")]}
-function parseHeaders(block){const h={};block.replace(/\n[ \t]+/g," ").split("\n").forEach(l=>{const m=l.match(/^([\w-]+):\s*(.*)$/);if(m){const k=m[1].toLowerCase();(h[k]=h[k]||[]).push(m[2])}});return h}
-const hv = (h,k) => (h[k]||[])[0]||"";
-function param(v,name){const m=v.match(new RegExp(name+'\\*?=\\s*"?([^";]+)"?',"i"));return m?decodeWords(decodeURIComponent(m[1].replace(/^utf-8''/i,""))):""}
-function decodeBody(body,cte,charset){cte=(cte||"").toLowerCase();let bytes;
-  if(cte.includes("base64")){try{bytes=Uint8Array.from(atob(body.replace(/\s+/g,"")),c=>c.charCodeAt(0))}catch(e){return body}}
-  else if(cte.includes("quoted-printable")){const t=body.replace(/=\n/g,"");const arr=[];for(let i=0;i<t.length;i++){if(t[i]==="="&&/^[0-9a-f]{2}$/i.test(t.substr(i+1,2))){arr.push(parseInt(t.substr(i+1,2),16));i+=2}else{const c=t.charCodeAt(i);if(c<256)arr.push(c);else return t}}bytes=Uint8Array.from(arr)}
-  else return body;
-  try{return new TextDecoder((charset||"utf-8").toLowerCase()).decode(bytes)}catch(e){return new TextDecoder().decode(bytes)}}
-function walk(head,body,acc,depth=0){
-  const ct=hv(head,"content-type")||"text/plain",type=ct.split(";")[0].trim().toLowerCase(),disp=hv(head,"content-disposition");
-  const fname=param(disp,"filename")||param(ct,"name");
-  if(type.startsWith("multipart/")&&depth<8){const bd=param(ct,"boundary");if(!bd)return;
-    body.split("--"+bd).slice(1).forEach(part=>{if(part.startsWith("--"))return;const [hb,bb]=splitHead(part.replace(/^\n/,""));walk(parseHeaders(hb),bb,acc,depth+1)});return}
-  if(fname||/attachment/i.test(disp)){acc.att.push(fname||"(unnamed)");return}
-  if(type==="message/rfc822"){const [hb,bb]=splitHead(body);walk(parseHeaders(hb),bb,acc,depth+1);return}
-  const text=decodeBody(body,hv(head,"content-transfer-encoding"),param(ct,"charset"));
-  if(type==="text/html")acc.html.push(text);else if(type.startsWith("text/"))acc.text.push(text)}
-function parseAddr(v){v=decodeWords(v||"").trim();const m=v.match(/^(.*?)<([^>]+)>/);
-  return m?{name:m[1].replace(/^["'\s]+|["'\s]+$/g,""),addr:m[2].trim()}:{name:"",addr:v.replace(/[<>]/g,"").trim()}}
-const domOf = a => a.includes("@")?a.split("@").pop().toLowerCase():"";
-
-function analyzeEmail(raw){
-  raw=raw.replace(/\r\n?/g,"\n");const f=[],info={};
-  const looksHeaders=/^(?:[\w-]+:.*\n)+/m.test(raw.slice(0,3000))&&/^(from|received|subject|return-path|delivered-to|mime-version):/im.test(raw.slice(0,5000));
-  let head={},acc={html:[],text:[],att:[]};
-  if(looksHeaders){const [hb,bb]=splitHead(raw);head=parseHeaders(hb);walk(head,bb,acc)}
-  else{(/<a\s|<html|<p[\s>]/i.test(raw)?acc.html:acc.text).push(raw);
-    f.push(F("INFO","Only the message text was checked","Paste the full original source (or open the .eml file) to also check who really sent it. 貼上原始郵件可檢查真正寄件者。"))}
-  const from=parseAddr(hv(head,"from")),fromDom=domOf(from.addr),reply=parseAddr(hv(head,"reply-to")),replyDom=domOf(reply.addr),
-        ret=parseAddr(hv(head,"return-path")),retDom=domOf(ret.addr),subject=decodeWords(hv(head,"subject"));
-  if(looksHeaders){info["From 寄件者"]=(from.name?from.name+" ":"")+"<"+from.addr+">";if(reply.addr)info["Reply-To 回覆至"]=reply.addr;
-    if(ret.addr)info["Return-Path"]=ret.addr;info["Subject 主旨"]=subject;info["Date"]=hv(head,"date")}
-  if(fromDom)f.push(...checkDomain(fromDom,"Sender"));
-  const em=(from.name||"").match(/[\w.+-]+@([\w-]+\.)+[\w-]+/);
-  if(em&&domOf(em[0])!==fromDom)f.push(F("HIGH","Display name shows a different email address",`The name says "${from.name}" but the real sender is ${from.addr}. 顯示名稱造假。`,[info["From 寄件者"]]));
-  const own=new Set(PROTECTED.filter(p=>isOfficial(fromDom,p)).map(brand));
-  for(const p of PROTECTED){const b=brand(p);if(b.length>=5&&!own.has(b)&&(from.name||"").toLowerCase().replace(/\s/g,"").includes(b)){
-    f.push(F("HIGH",`Name claims to be "${b}" but the email comes from ${fromDom||"?"}`,"冒用品牌名稱。",[info["From 寄件者"]]));break}}
-  if(replyDom&&fromDom&&registrable(replyDom)!==registrable(fromDom))
-    f.push(F("HIGH","Replies would go to a different domain",`From ${fromDom} but Reply-To ${replyDom}: typical of fraud and fake-invoice scams. 回覆地址與寄件者不同。`,[reply.addr],"Never reply to change bank details; phone the person on a known number. 更改匯款帳號一定要電話確認。"));
-  if(retDom&&fromDom&&registrable(retDom)!==registrable(fromDom))
-    f.push(F("LOW","Bounce address (Return-Path) is a different domain","Normal for newsletters, suspicious for personal or bank mail.",[ret.addr]));
-  const auth=(head["authentication-results"]||[]).join(" ").toLowerCase();
-  if(auth){const r={};["spf","dkim","dmarc"].forEach(k=>{const m=auth.match(new RegExp("\\b"+k+"=(\\w+)"));r[k]=m?m[1]:"none"});
-    info["SPF / DKIM / DMARC"]=`spf=${r.spf} / dkim=${r.dkim} / dmarc=${r.dmarc}`;
-    const failed=Object.entries(r).filter(([k,v])=>["fail","softfail","permerror"].includes(v)).map(([k,v])=>k+"="+v);
-    if(r.dmarc==="fail"||failed.length>=2)f.push(F("CRITICAL","Email failed sender authentication","The receiving mail server could not confirm this mail really came from that domain. 寄件者驗證失敗。",failed));
-    else if(failed.length)f.push(F("HIGH","Email partly failed sender authentication","",failed));
-    else if(Object.values(r).every(v=>v==="none"))f.push(F("MEDIUM","No SPF/DKIM/DMARC protection on this sender"))}
-  else if(looksHeaders)f.push(F("INFO","No Authentication-Results header","Use Gmail \"Show original\" or a downloaded .eml to include it."));
-  // links
-  const links=[],forms=[];const known=new Set();let bodyText=acc.text.join(" ");
-  acc.html.forEach(h=>{const doc=new DOMParser().parseFromString(h,"text/html");
-    doc.querySelectorAll("a[href]").forEach(a=>{const href=a.getAttribute("href").trim();links.push({url:href,text:(a.textContent||"").replace(/\s+/g," ").trim()});known.add(href)});
-    doc.querySelectorAll("form").forEach(fm=>forms.push(fm.getAttribute("action")||"(no action)"));bodyText+=" "+(doc.body?doc.body.textContent:"")});
-  (acc.text.join(" ").match(/https?:\/\/[^\s<>"')\]]+/gi)||[]).forEach(u=>{u=u.replace(/[.,]+$/,"");if(!known.has(u)){known.add(u);links.push({url:u,text:""})}});
-  const seen=new Set();
-  links.forEach(l=>{if(/^(mailto:|tel:|#|cid:)/i.test(l.url))return;
-    checkUrl(l.url).forEach(x=>{const k=x.title+"|"+l.url;if(!seen.has(k)){seen.add(k);if(!x.evidence.includes(l.url))x.evidence.push(l.url);f.push(x)}});
-    if(l.text&&/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(l.text)){
-      const sh=l.text.replace(/^https?:\/\//i,"").split("/")[0].toLowerCase();
-      const rh=l.url.replace(/^https?:\/\//i,"").split(/[\/?#]/)[0].split("@").pop().split(":")[0].toLowerCase();
-      if(rh&&registrable(sh)!==registrable(rh))f.push(F("CRITICAL","Link text shows one site but goes to another",`You see "${l.text}" but clicking goes to "${rh}". 顯示的網址與實際連結不同！`,[`${l.text} → ${l.url}`]))}});
-  if(forms.length)f.push(F("HIGH","The email contains a form that can send your data","Real banks never ask you to type passwords inside an email. 郵件內含表單。",forms));
-  const hay=(subject+" "+bodyText).toLowerCase();const words=[...new Set(URGENT.filter(w=>hay.includes(w.toLowerCase())))];
-  if(words.length)f.push(F(words.length<3?"MEDIUM":"HIGH","Pressure / urgency language","Scammers rush you so you don't stop to check. 製造緊迫感是詐騙常見手法。",words));
-  acc.att.forEach(a=>{const low=a.toLowerCase(),ext=low.includes(".")?"."+low.split(".").pop():"";
-    if(/\.(pdf|docx?|xlsx?|jpg|png|txt)\.(exe|scr|js|vbs|bat|cmd|com|lnk|hta)$/.test(low))f.push(F("CRITICAL",`Double-extension attachment: ${a}`,"A program pretending to be a document. 偽裝成文件的程式！",[a]));
-    else if(RISKY_ATT.has(ext))f.push(F("HIGH",`Risky attachment type: ${a}`,"Do not open. It can run code or hide malware. 請勿開啟。",[a]))});
-  if(acc.att.length&&/password|密碼/.test(hay)&&acc.att.some(a=>/\.(zip|rar|7z)$/i.test(a)))
-    f.push(F("HIGH","Password-protected archive","Used to slip malware past email scanners. 加密壓縮檔常用來躲避掃毒。",acc.att));
-  if(looksHeaders)info["Attachments 附件"]=acc.att.join(", ")||"none";
-  sortF(f);const sc=score(f);return {verdict:verdict(sc),score:sc,info,findings:f,links}}
-
-/* ===================== rendering ===================== */
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const VMSG = {DANGEROUS:["#b42318","Dangerous: very likely a scam · 高度可疑，請勿點擊或回覆"],
-  SUSPICIOUS:["#b98900","Suspicious: verify before you click · 可疑，請先查證"],
-  "LOOKS OK":["#18794e","No serious warning signs found (this is not a guarantee) · 未發現明顯警訊（不代表絕對安全）"]};
-function renderFindings(fs){if(!fs.length)return "";return `<div class="card" style="padding:6px 16px;margin-top:10px">${fs.map(f=>`<div class="f">
-  <span class="sev" style="background:${COLOR[f.severity]}">${f.severity}</span><span class="t">${esc(f.title)}</span>
-  ${f.detail?`<div class="d">${esc(f.detail)}</div>`:""}${f.rec?`<div class="rec">${esc(f.rec)}</div>`:""}
-  ${f.evidence&&f.evidence.length?`<div class="ev">${f.evidence.slice(0,6).map(esc).join("\n")}</div>`:""}</div>`).join("")}</div>`}
-function banner(v,sc){const [c,m]=VMSG[v];return `<div class="banner" style="background:${c}">${m}<div style="font-size:13px;font-weight:500;opacity:.9">Risk score ${sc}/100</div></div>`}
-
-function runUrl(){const v=document.getElementById("urlIn").value;const out=document.getElementById("urlOut");if(!v.trim()){out.innerHTML="";return}
-  const fs=sortF(checkUrl(v)),sc=score(fs);
-  out.innerHTML=banner(verdict(sc),sc)+renderFindings(fs)+(fs.length?"":`<div class="muted">Tip: the safest way is still to type the address yourself or use the official app. 最安全的方法仍是自行輸入網址或使用官方 App。</div>`)}
-function runMail(text){const out=document.getElementById("mailOut");if(!text.trim()){out.innerHTML="";return}
-  const r=analyzeEmail(text);const kv=Object.entries(r.info).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
-  out.innerHTML=banner(r.verdict,r.score)+(kv?`<div class="card" style="margin-top:10px"><table class="kv">${kv}</table></div>`:"")+renderFindings(r.findings)+
-   (r.links.length?`<div class="card"><b>Links found 郵件中的連結 (${r.links.length})</b><div class="ev">${r.links.slice(0,40).map(l=>esc((l.text?l.text.slice(0,50)+"  →  ":"")+l.url)).join("\n")}</div></div>`:"")}
-
-/* ===================== demos ===================== */
-function demoUrl(){const ex=["https://twecrt.org.tw/report","https://www.ctbcbank.com.verify-acct.xyz/login","http://paypa1.com/signin","https://xn--pple-43d.com"];
-  const el=document.getElementById("urlIn");el.value=ex[(ex.indexOf(el.value)+1)%ex.length];runUrl()}
-function demoMail(){document.getElementById("mailIn").value=`Return-Path: <bounce@ctbcbank-secure.top>
-From: "CTBC Bank 中國信託" <service@ctbcbank-secure.top>
-Reply-To: refund.dept@mail-support-center.xyz
-To: customer@example.com
-Subject: =?utf-8?B?44CQ57eK5oCl44CR5oKo55qE5biz5oi25Y2z5bCH5YeN57WQ?=
-Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=ctbcbank-secure.top; dkim=none; dmarc=fail
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="XYZ"
-
---XYZ
-Content-Type: text/html; charset=utf-8
-
-<p>系統偵測到異常登入，請於24小時內驗證您的帳戶：
-<a href="http://ctbcbank.com.verify-acct.xyz/login">https://www.ctbcbank.com</a></p>
---XYZ
-Content-Type: application/octet-stream; name="invoice_2026.pdf.exe"
-Content-Disposition: attachment; filename="invoice_2026.pdf.exe"
-
-TVqQAAMAAAAEAAAA
---XYZ--`;runMail(document.getElementById("mailIn").value)}
-
-/* ===================== self-check ===================== */
-const QUESTIONS=[
- ["Are automatic updates turned on for Windows/macOS and your phone?","系統與手機是否開啟自動更新？","Turn on automatic updates. Most attacks use holes that were already fixed."],
- ["Is antivirus (e.g. Microsoft Defender) on and up to date?","防毒軟體（如 Defender）是否開啟且更新？","Turn Defender back on: Windows Security → Virus & threat protection."],
- ["Do you use a different password for every important account?","重要帳號是否各用不同密碼？","Use a password manager (Bitwarden is free) so one leak can't open everything."],
- ["Is two-step login (2FA) or a passkey on for email, bank and LINE?","電子郵件、銀行、LINE 是否開啟兩步驟驗證或通行金鑰？","Turn on 2FA/passkeys for email first. Email resets every other password."],
- ["Do you only install apps from the official app store / vendor site?","是否只從官方商店或原廠網站安裝軟體？","Never install apps or .apk files from links in messages or ads."],
- ["Do you back up important files to a drive that is unplugged afterwards (or a cloud with versions)?","重要檔案是否備份到用完即拔除的硬碟（或有版本紀錄的雲端）？","Keep at least one backup offline. It is your best defence against ransomware."],
- ["Is your home/office Wi-Fi router password changed from the default, with firmware updated?","路由器密碼是否已更改預設值並更新韌體？","Change the router admin password and update its firmware; turn off WPS and remote admin."],
- ["When a bank or 'boss' asks for money or details by message, do you call back on a known number?","銀行或「老闆」傳訊息要錢或資料時，是否會用已知電話回撥確認？","Always confirm by phone. Fake-boss and fake-bank scams rely on you not checking. Taiwan anti-fraud hotline: 165."],
- ["Do you use a normal (non-administrator) account for daily work?","日常是否使用一般（非管理員）帳號？","Create a standard account for daily use; malware then gets fewer rights."],
- ["Do you know which remote-control apps (AnyDesk, TeamViewer…) are installed, and did you approve them all?","您是否清楚電腦上有哪些遠端控制軟體，且都是您同意安裝的？","Remove remote-control apps you don't use. Never install one because a caller asked you to."]];
-const answers={};
-function drawQs(){document.getElementById("qs").innerHTML=QUESTIONS.map((q,i)=>`<div class="q"><div class="txt">${i+1}. ${esc(q[0])}<div class="muted">${esc(q[1])}</div></div>
-  <div class="opts"><button data-i="${i}" data-a="1" class="${answers[i]===1?"yes":""}">Yes 是</button><button data-i="${i}" data-a="0" class="${answers[i]===0?"no":""}">No 否</button></div></div>`).join("");
-  const done=Object.keys(answers).length,yes=Object.values(answers).filter(v=>v===1).length,out=document.getElementById("selfOut");
-  if(done<QUESTIONS.length){out.innerHTML=`<div class="muted" style="margin-top:8px">${done}/${QUESTIONS.length} answered</div>`;return}
-  const v=yes>=9?"LOOKS OK":yes>=6?"SUSPICIOUS":"DANGEROUS";
-  const msg={"LOOKS OK":["#18794e",`Good habits: ${yes}/10 · 安全習慣良好`],"SUSPICIOUS":["#b98900",`Some gaps: ${yes}/10 · 有些地方需要加強`],"DANGEROUS":["#b42318",`High risk: ${yes}/10 · 風險偏高，請優先改善`]}[v];
-  const todo=QUESTIONS.map((q,i)=>answers[i]===0?`<div class="f"><span class="t">${i+1}. ${esc(q[0])}</span><div class="rec">${esc(q[2])}</div></div>`:"").join("");
-  out.innerHTML=`<div class="banner" style="background:${msg[0]}">${msg[1]}</div>`+(todo?`<div class="card" style="padding:6px 16px"><b style="display:block;margin-top:10px">What to improve 改善建議</b>${todo}</div>`:"")}
-document.getElementById("qs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;answers[b.dataset.i]=+b.dataset.a;drawQs()});
-
-/* ===================== commands ===================== */
-const CMDS={win:[
- ["Who is connected to my PC? (look for ESTABLISHED to unknown IPs)","查看目前連線","netstat -ano | findstr ESTABLISHED"],
- ["Which program owns a connection (replace 1234 with the PID)","查 PID 對應程式","tasklist /fi \"PID eq 1234\""],
- ["Remote-control services (ManageEngine, AnyDesk, TeamViewer…)","遠端控制服務","Get-Service | Where-Object { $_.DisplayName -match 'ManageEngine|AnyDesk|TeamViewer|ScreenConnect|RustDesk|Splashtop|LogMeIn|ToDesk' }"],
- ["Programs that start automatically","開機自動啟動程式","Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location"],
- ["Non-Microsoft scheduled tasks","非微軟排程工作","Get-ScheduledTask | Where-Object { $_.TaskPath -notlike '\\Microsoft\\*' } | Select-Object TaskName, TaskPath, State"],
- ["Is Defender on? Any exclusions?","Defender 狀態與排除項目","Get-MpComputerStatus | Select-Object RealTimeProtectionEnabled, AntivirusSignatureAge\nGet-MpPreference | Select-Object ExclusionPath, ExclusionProcess"],
- ["Who are the administrators?","管理員帳號","net localgroup administrators"],
- ["Is someone logged in by Remote Desktop right now?","目前遠端桌面連線","qwinsta"],
- ["Services installed in the last 14 days (run as Administrator)","近 14 天新安裝的服務","Get-WinEvent -FilterHashtable @{LogName='System';Id=7045;StartTime=(Get-Date).AddDays(-14)} | Format-List TimeCreated, Message"],
- ["Firewall on for every profile?","防火牆狀態","Get-NetFirewallProfile | Select-Object Name, Enabled"]],
-mac:[
- ["Who is connected to my Mac?","查看目前連線","lsof -nP -iTCP -sTCP:ESTABLISHED"],
- ["Programs that start automatically (look for names you don't know)","自動啟動項目","ls -la ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons"],
- ["Is a program properly signed? (replace the path)","檢查程式簽章","codesign -dv --verbose=2 /path/to/program"],
- ["Administrator accounts","管理員帳號","dscl . -read /Groups/admin GroupMembership"],
- ["Firewall, Gatekeeper, FileVault, SIP","防火牆與系統保護","/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate\nspctl --status\nfdesetup status\ncsrutil status"],
- ["Configuration / MDM profiles (can force proxies)","設定描述檔","sudo profiles list"],
- ["Proxy settings on Wi-Fi","Wi-Fi 代理設定","networksetup -getwebproxy Wi-Fi && networksetup -getsecurewebproxy Wi-Fi"],
- ["Did Apple's XProtect block or remove anything this week?","XProtect 近 7 天紀錄","log show --predicate 'subsystem == \"com.apple.XProtectFramework.PluginAPI\"' --last 7d"],
- ["Free tools worth installing: KnockKnock, BlockBlock, LuLu (objective-see.org), Malwarebytes free scan","免費 Mac 安全工具","open https://objective-see.org/tools.html"]],
-linux:[
- ["Open ports and who owns them","開放的連接埠","sudo ss -tulnp"],
- ["Live connections","目前連線","sudo ss -tnp state established"],
- ["Top CPU users (hidden miners?)","CPU 使用最高的程式","ps aux --sort=-%cpu | head -15"],
- ["Programs running from /tmp or /dev/shm","從暫存目錄執行的程式","sudo ls -l /proc/*/exe 2>/dev/null | grep -E '/tmp/|/dev/shm/|deleted'"],
- ["Accounts with root power (only 'root' should appear)","具 root 權限的帳號","awk -F: '$3==0 {print $1}' /etc/passwd"],
- ["SSH keys that can log in","可登入的 SSH 金鑰","cat ~/.ssh/authorized_keys; sudo cat /root/.ssh/authorized_keys"],
- ["Scheduled jobs","排程工作","crontab -l; sudo ls -la /etc/cron.d"],
- ["Firewall: look for 'Default: deny (incoming)'","防火牆（應為 deny incoming）","sudo ufw status verbose"],
- ["Install the free scanners","安裝免費掃毒工具","sudo apt update && sudo apt install -y clamav rkhunter fail2ban"],
- ["Scan for known malware and rootkits (report only, nothing deleted)","掃描病毒與 rootkit","sudo clamscan -r --infected /home /tmp\nsudo rkhunter --check --sk"],
- ["Recent logins and failed SSH attempts","登入紀錄與失敗嘗試","last -n 20\nsudo journalctl -u ssh --since -24h | grep -i 'failed' | tail"]]};
-let curOS="win";
-function drawCmds(){document.getElementById("cmdList").innerHTML=CMDS[curOS].map((c,i)=>`<div class="cmd"><b>${esc(c[0])}</b> <span class="muted">${esc(c[1])}</span>
-  <code><button class="copy" data-c="${i}">Copy</button>${esc(c[2])}</code></div>`).join("")+
-  `<div class="muted" style="margin-top:8px">${curOS==="win"?"Open PowerShell as Administrator: right-click Start → Terminal (Admin). netstat/tasklist/qwinsta also work in CMD.":"Open Terminal. Commands with sudo ask for your password."}</div>`}
-document.getElementById("cmdList").addEventListener("click",e=>{const b=e.target.closest(".copy");if(!b)return;
-  const t=CMDS[curOS][+b.dataset.c][2];(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copied ✓";setTimeout(()=>b.textContent="Copy",1500)}).catch(()=>{})});
-document.getElementById("osBar").addEventListener("click",e=>{const b=e.target.closest("button[data-os]");if(!b)return;curOS=b.dataset.os;
-  document.querySelectorAll("#osBar button").forEach(x=>x.classList.toggle("on",x===b));drawCmds()});
-
-/* ===================== wiring ===================== */
-document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;
-  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
-  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s))});
-document.getElementById("urlBtn").onclick=runUrl;
-document.getElementById("urlIn").addEventListener("keydown",e=>{if(e.key==="Enter")runUrl()});
-document.getElementById("mailBtn").onclick=()=>runMail(document.getElementById("mailIn").value);
-function loadFile(file){const r=new FileReader();r.onload=()=>{document.getElementById("mailIn").value=r.result;runMail(r.result)};r.readAsText(file)}
-document.getElementById("mailFile").addEventListener("change",e=>{if(e.target.files[0])loadFile(e.target.files[0])});
-const ta=document.getElementById("mailIn");
-ta.addEventListener("dragover",e=>e.preventDefault());
-ta.addEventListener("drop",e=>{e.preventDefault();if(e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0])});
-drawQs();drawCmds();
-/* ===================== message (SMS / LINE) checker ===================== */
-// [severity, title, explanation, advice, pattern]. Patterns cover English and Traditional Chinese.
-const MSG_RULES=[
- ["CRITICAL","Asks for a verification code (OTP) 索取驗證碼",
-  "Banks, police and shops never ask for the code they sent you. Whoever has it can take over your account, LINE or wallet. 任何人要驗證碼都是要盜用帳號。",
-  "Do not send the code to anyone. If you already did, change the password at once and call the company. 已提供請立即改密碼並聯絡業者。",
-  /(驗證碼|認證碼|簡訊碼|OTP|one[- ]time (pass)?code|verification code|security code|6 ?碼|六碼).{0,25}(給我|告訴|提供|回傳|回覆|傳給|截圖|send|tell|share|reply|forward)|(給我|告訴|提供|回傳|send|tell|share|forward).{0,20}(驗證碼|認證碼|OTP|verification code|code)/i],
- ["CRITICAL","\"Cancel instalments / wrong setting\" ATM scam 解除分期付款詐騙",
-  "A classic Taiwan scam: a fake shop or bank says your order was set up wrongly and you must use an ATM or online banking to cancel it. No bank or shop ever asks this. 解除分期、重複扣款、誤設會員都是經典詐騙。",
-  "Hang up and call 165. 請掛斷並撥打 165。",
-  /解除分期|取消分期|重複扣款|誤設|設定錯誤|升級(為)?(批發|VIP)?會員|誤刷|操作\s*ATM|ATM\s*操作|網(路)?銀(行)?操作|cancel (the )?instal?lment|duplicate charge/i],
- ["CRITICAL","Fake police, prosecutor or \"supervised account\" 假檢警",
-  "Police, prosecutors and courts never ask you to move money to a \"supervised\" or \"safe\" account, and never handle cases by LINE. 檢警不會要求轉帳到監管帳戶，也不會用 LINE 辦案。",
-  "Hang up. Call 165 or 110 yourself. 掛斷後自行撥打 165 或 110 查證。",
-  /監管帳戶|安全帳戶|地檢署|檢察官|涉嫌洗錢|涉及洗錢|洗錢案|偵查不公開|凍結令|拘票|通緝|健保卡.{0,6}(盜用|冒用)|money laundering|prosecutor|arrest warrant|safe account|supervised account/i],
- ["HIGH","Investment \"teacher\" or guaranteed profit 投資詐騙",
-  "Guaranteed returns, stock tips from a \"teacher\", or joining an investment group is the most costly scam in Taiwan today. 保證獲利、飆股老師、投資群組是目前損失最大的詐騙。",
-  "Never invest through a LINE group or an app you were sent. Check the company at the Financial Supervisory Commission (金管會). 請勿透過群組或對方提供的 App 投資。",
-  /飆股|穩賺|保證(獲利|收益|賺)|零風險|高報酬|投資老師|股票老師|老師帶單|帶單|內線|跟單|投資群組|股票群組|加入群組.{0,10}(股|投資)|虛擬貨幣|USDT|泰達幣|guaranteed (profit|return)|risk[- ]free|crypto (investment|trading)|trading signals|double your/i],
- ["HIGH","Wants payment by game points, gift cards, crypto or a store code 要求點數/禮物卡/虛擬貨幣付款",
-  "Real companies and government offices do not ask for game points, gift cards, crypto or convenience-store payment codes. 正規單位不會要求用遊戲點數、禮物卡或虛擬貨幣付款。",
-  "Do not pay. 請勿付款。",
-  /遊戲點數|點數卡|GASH|MyCard|iTunes ?卡|Google ?Play ?(禮物)?卡|禮物卡|超商(代碼|條碼)?繳(費|款)|gift ?card|steam card|bitcoin|比特幣|crypto ?wallet/i],
- ["HIGH","\"New number\" family member or boss 假冒親友或主管",
-  "\"Mum, this is my new number\" or a \"boss\" who suddenly needs a favour or money is a common LINE/SMS scam. 「換新號碼」或主管突然要你幫忙買東西、匯款，是常見詐騙。",
-  "Call the person on the number you already have. 用原本的電話打給對方確認。",
-  /換(了)?(新)?(手機)?號碼|新的?(手機)?號碼|我換(手機|LINE)|猜猜我是誰|我是你(的)?(兒子|女兒|兄|弟|姐|妹|老闆|主管)|(幫我|先幫)(買|匯|轉|墊)|this is my new number|new phone number|it's me,? (mum|mom|dad)|are you (free|available)\?.{0,40}(favour|favor|gift card)/i],
- ["MEDIUM","Asks you to send money 要求匯款或轉帳",
-  "A message asking you to transfer, lend or advance money needs a phone call to confirm, every time. 要求轉帳、借錢、代墊的訊息，一定要先電話確認。",
-  "Call the person or company on a number you already know. 用已知電話查證。",
-  /(急需|急用|周轉|週轉|借(我|點)?).{0,10}(錢|款|萬)|(幫我|先|請|可以).{0,6}(轉帳|匯款|匯錢|轉錢|墊)|轉帳給我|匯到(這個|以下)?帳(戶|號)|send (me )?money|transfer (the )?money|wire (the )?(money|funds)|lend me/i],
- ["HIGH","Easy-money job or \"liking/ordering tasks\" 打工、刷單詐騙",
-  "Paid \"tasks\" (liking videos, rating products, boosting orders) start with small payouts and end with you paying a deposit you never get back. 按讚、刷單、做任務先小賺後要你儲值。",
-  "Ignore it. Never pay to get a job. 不要理會，找工作不需要先付錢。",
-  /刷單|按讚.{0,6}(賺|日領|獎金)|做任務|兼職.{0,10}(日領|輕鬆|在家)|在家(工作|兼職)|日領|日薪\s*\d{4}|輕鬆賺|月入\s*\d+萬|part[- ]time.{0,30}(daily|easy|from home)|work from home.{0,30}(daily|easy)|like (videos|posts) (and|to) earn|data entry.{0,20}daily pay/i],
- ["HIGH","Asks you to install an app or .apk 要求安裝 App",
-  "Scam apps can read your texts, codes and banking apps. Only install apps from the official store, never from a link. 詐騙 App 可讀取簡訊與驗證碼。",
-  "Do not install. On Android, keep \"Install unknown apps\" turned off. 不要安裝；Android 請關閉「安裝不明應用程式」。",
-  /\.apk\b|下載.{0,8}(App|APP|app|應用程式)|安裝.{0,8}(App|APP|app|應用程式|軟體)|install (the|this|our) app|download (the|this|our) app/i],
- ["MEDIUM","Unpaid toll, traffic fine or tax 通行費、罰單、稅費通知",
-  "Fake ETC toll, traffic-fine and tax messages are sent in large numbers. Real Taiwan government texts come from 111 and start with the last 3 digits of your number and the agency's name. 假冒 ETC、罰單、稅費簡訊大量出現；政府簡訊來自 111，開頭有手機末三碼與機關名稱。",
-  "Pay only through the official app or the website you type yourself (eTag, 監理服務網, 財政部). 請自行開官方 App 或網站繳費。",
-  /遠通|ETC|eTag|通行費|過路費|欠費|逾期未繳|罰單|罰鍰|交通違規|違規罰款|監理|牌照稅|燃料稅|燃料費|補稅|退稅|國稅局|unpaid toll|toll (fee|bill)|traffic (fine|ticket|violation)|tax refund|unpaid tax/i],
- ["MEDIUM","Parcel or delivery problem 包裹配送問題",
-  "\"Your parcel can't be delivered, pay a small fee / update your address\" is one of the most common fake texts worldwide. 包裹無法投遞、補運費、更新地址是全球最常見的假簡訊。",
-  "Check in the courier's own app, or with the shop you ordered from. 請到物流或購物平台官方 App 查詢。",
-  /無法(投遞|配送|派送|送達)|配送失敗|投遞失敗|地址(不完整|錯誤|有誤|不詳)|(更新|補填|確認)(收件)?地址|補(繳)?運費|運費不足|補繳|關稅|海關(扣留|費用)?|重新(配送|投遞)|could not be delivered|delivery (failed|attempt|fee)|incomplete address|update (your )?(delivery )?address|redeliver|customs (fee|duty|charge)|shipping fee|held at (the )?(warehouse|customs)/i],
- ["MEDIUM","Account problem or \"verify now\" 帳戶異常、請立即驗證",
-  "Messages saying your bank, card, LINE or Apple/Google account is locked or misused try to rush you to a fake login page. 帳戶凍結、異常登入的訊息常引導到假登入頁。",
-  "Open the official app yourself to check. 請自行開啟官方 App 查看。",
-  /帳(戶|號)(異常|凍結|停用|鎖定|被盜)|異常(登入|交易|消費)|盜刷|驗證(您|你)的?(帳|身)|身分驗證|重新(綁定|驗證)|信用卡.{0,6}(停用|凍結|異常)|account (locked|suspended|disabled|on hold|compromised)|unusual (activity|sign[- ]in)|verify your (account|identity)|card (blocked|suspended)/i],
- ["MEDIUM","Prize, refund or subsidy to claim 中獎、退款、補助",
-  "Unexpected winnings, refunds and government subsidies that need you to click, log in or pay a fee are bait. 需要點連結、登入或先付手續費的中獎、退款、補助都是誘餌。",
-  "Real refunds don't need your card number or a fee. 真正的退款不需要卡號或手續費。",
-  /中獎|抽中|得獎|獎金|領獎|退款|補助|津貼|紓困|普發|現金回饋|you('ve| have)? won|winner|claim your (prize|reward|refund)|refund (is )?(pending|available)|lottery/i],
- ["MEDIUM","Asks you to add a LINE ID or move to another chat 要求加 LINE 或換聊天軟體",
-  "Scammers move victims to LINE, Telegram or WhatsApp where they are harder to block and report. 詐騙常要你加 LINE 或換到其他聊天軟體。",
-  "Don't add strangers. 不要加陌生人。",
-  /加(我)?(的)?\s*(LINE|賴|line)|LINE\s*ID|ID\s*[:：]\s*@?\w{3,}|加入.{0,4}(LINE|line)|lin\.ee|line\.me\/ti|t\.me\/|telegram|whatsapp me|add me on (line|whatsapp|telegram)/i],
- ["LOW","Pressure to act fast 催促立即處理",
-  "Deadlines like \"today\" or \"within 24 hours\" are meant to stop you from checking. 「今日內」「24 小時內」是為了讓你來不及查證。",
-  "Take your time. Real problems can wait for a phone call. 慢慢來，先查證。",
-  /今日內|今天內|即日起|限時|最後通知|最後期限|逾期將|將(被)?(停用|凍結|註銷|加收)|盡速|儘速|立即|馬上|24\s*小時內|final notice|today only|within 24 hours|immediately|act now|last chance|urgent/i],
-];
-const URL_RE=/\b(?:https?:\/\/[^\s<>"'，。、）)]+|(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|tw|top|xyz|shop|vip|cc|me|info|link|click|icu|cyou|life|site|online|live|store|fun|club|app|io|co|us|cn|hk|ph|sbs|cfd|buzz|rest|monster)(?:\/[^\s<>"'，。、）)]*)?)/gi;
-
-function analyzeMessage(text){
-  const fs=[],t=text.normalize("NFKC");
-  // links
-  const urls=[...new Set((t.match(URL_RE)||[]).map(u=>u.replace(/[.,;:!?]+$/,"")))];
-  urls.forEach(u=>{checkUrl(u).forEach(f=>{f.evidence=f.evidence&&f.evidence.length?f.evidence:[u];fs.push(f)})});
-  // content rules
-  MSG_RULES.forEach(([sev,title,detail,rec,re])=>{const m=t.match(re);if(m)fs.push(F(sev,title,detail,["…"+m[0].slice(0,60)+"…"],rec))});
-  const officialLink=u=>{try{const h=new URL(/^https?:\/\//i.test(u)?u:"http://"+u).hostname.toLowerCase();
-      return isOfficial(h,"gov.tw")||PROTECTED.some(p=>isOfficial(h,p))}catch(e){return false}};
-  const allOfficial=urls.length>0&&urls.every(officialLink);
-  const topics=fs.filter(f=>/通行費|包裹|帳戶異常|中獎/.test(f.title));
-  if(allOfficial){topics.forEach(f=>{f.severity="LOW"});
-    fs.push(F("INFO","The link(s) point to official websites 連結指向官方網站",
-      "That is a good sign, but scammers sometimes copy real messages. 這是好跡象，但詐騙也會模仿真訊息。",urls.slice(0,4),
-      "Safest: open the official app or type the website yourself instead of tapping. 最安全仍是自行開啟官方 App 或網站。"))}
-  if(fs.some(f=>f.title.startsWith("\"New number\""))&&fs.some(f=>f.title.startsWith("Asks you to send money")))
-    fs.push(F("HIGH","\"New number\" + money request: the classic fake-family scam 換號碼＋借錢：典型假冒親友詐騙",
-      "Call the person on their OLD number before sending anything. 匯款前請撥對方原本的號碼確認。"));
-  if(urls.length&&topics.length&&!allOfficial){
-    fs.push(F("HIGH","Link inside a payment / delivery / account message 訊息附連結要你處理費用或帳戶",
-      "This combination (a problem + a link to fix it) is how most SMS scams work. 「出了問題＋點連結處理」正是簡訊詐騙的典型組合。",urls.slice(0,4),
-      "Don't tap it. Open the official app or type the website yourself. 請勿點擊，請自行開官方 App 或網站。"))}
-  if(/(政府|監理|國稅|稅務|財政部|交通部|健保|勞保|戶政|地檢|法院|警察|government|tax office)/i.test(t))
-    fs.push(F("LOW","Claims to be a government office 自稱政府機關",
-      "Real government texts in Taiwan come from the number 111 and begin with the last 3 digits of your phone number and the agency's name. 政府簡訊來自 111，開頭有手機末三碼與機關名稱。",[],
-      "Check who sent it. If it isn't 111, be very careful. 若發送號碼不是 111，請提高警覺。"));
-  const phones=t.match(/\+(?!886)\d{1,3}[\s-]?\d{3,}[\d\s-]{4,}/g);
-  if(phones)fs.push(F("LOW","Contains a foreign phone number 含境外電話號碼","Scam groups often operate from abroad. 詐騙集團常在境外。",phones.slice(0,3)));
-  return {findings:sortF(fs),urls}}
-
-function runMsg(){const v=document.getElementById("msgIn").value,out=document.getElementById("msgOut");if(!v.trim()){out.innerHTML="";return}
-  const r=analyzeMessage(v),sc=score(r.findings);
-  out.innerHTML=banner(verdict(sc),sc)+renderFindings(r.findings)+
-   (r.findings.length?"":`<div class="muted" style="margin-top:8px">No common scam signs found. New tricks appear every week, so if money, codes or passwords are involved, still check by phone. 未發現常見詐騙特徵；但若涉及金錢、驗證碼或密碼，仍請電話查證。</div>`)+
-   `<div class="muted" style="margin-top:8px">Not sure? Call <b>165</b> (Taiwan anti-fraud hotline). 不確定請撥 165 反詐騙專線。</div>`}
-const MSG_DEMOS=[
- "【遠通電收】您的車輛有一筆通行費逾期未繳，請於今日內至 https://etag-tw.top/pay 完成繳納，逾期將加收罰鍰。",
- "您好，我們是XX購物網客服，因系統設定錯誤，您被誤設為批發會員，將每月重複扣款。請加LINE ID: @shop-help 協助您操作ATM解除分期。",
- "媽，我換新號碼了，舊的先刪掉。我現在急需一筆錢，可以先幫我轉帳嗎？",
- "USPS: Your package could not be delivered due to an incomplete address. Update it within 24 hours: https://usps-redelivery.xyz/track"];
-let msgDemo=-1;
-function demoMsg(){msgDemo=(msgDemo+1)%MSG_DEMOS.length;document.getElementById("msgIn").value=MSG_DEMOS[msgDemo];runMsg()}
-
-/* ===================== phone safety check ===================== */
-const PHONE_Q={ios:[
- ["Is iOS up to date, with Automatic Updates on?","系統是否為最新版並開啟自動更新？","Settings → General → Software Update → Automatic Updates: turn on everything, including Security Responses. 設定→一般→軟體更新→自動更新。"],
- ["Do you use a 6-digit (or longer) passcode with Face ID / Touch ID?","是否使用 6 位數以上密碼並開啟 Face ID／Touch ID？","Settings → Face ID & Passcode → Change Passcode. Avoid 123456 and birthdays. 設定→Face ID 與密碼。"],
- ["Under VPN & Device Management, is there nothing you don't recognise?","「VPN 與裝置管理」中沒有您不認識的描述檔？","Settings → General → VPN & Device Management. A profile you didn't install can watch or redirect your traffic: remove it (unless your employer put it there). 設定→一般→VPN 與裝置管理，移除不認識的描述檔。"],
- ["Is two-factor authentication on for your Apple Account?","Apple 帳號是否開啟雙重認證？","Settings → [your name] → Sign-In & Security → Two-Factor Authentication. 設定→您的名稱→登入與安全性。"],
- ["Is Stolen Device Protection turned on?","是否開啟「失竊裝置保護」？","Settings → Face ID & Passcode → Stolen Device Protection. It stops a thief who saw your passcode from changing your Apple Account. 設定→Face ID 與密碼→失竊裝置保護。"],
- ["Under [your name] → devices, do you recognise every device signed in?","Apple 帳號登入的裝置都是您的嗎？","Settings → [your name] → scroll to the device list. Remove any device you don't own, then change your Apple Account password. 移除不認識的裝置並更改密碼。"],
- ["Have you run Safety Check to review who can see your location and data?","是否用過「安全檢查」檢視誰能看到您的位置與資料？","Settings → Privacy & Security → Safety Check → Manage Sharing & Access. Stop sharing with anyone you don't trust. 設定→隱私權與安全性→安全檢查。"],
- ["Are all your apps from the App Store, with none you don't remember installing?","App 是否都來自 App Store，且沒有不記得安裝的 App？","Delete apps you don't recognise. Never install apps or \"certificates\" from a link in a message. 刪除不認識的 App。"],
- ["Is Find My iPhone on?","是否開啟「尋找我的 iPhone」？","Settings → [your name] → Find My → Find My iPhone. 設定→您的名稱→尋找。"],
- ["Are messages from unknown senders filtered?","是否開啟過濾未知寄件者？","Settings → Apps → Messages → Unknown Senders / Filter Unknown Senders. Scam texts then go to a separate list. 設定→訊息→過濾未知的寄件者。"]],
-android:[
- ["Was the last security update within the past 3 months?","最近一次安全性更新在 3 個月內嗎？","Settings → Security (or About phone) → Security update. If your phone gets no more updates, plan to replace it. 設定→安全性→安全性更新。"],
- ["Is Google Play Protect on?","Google Play 安全防護是否開啟？","Play Store → your profile picture → Play Protect → ⚙ → Scan apps with Play Protect: On. Play 商店→頭像→Play 安全防護。"],
- ["Is \"Install unknown apps\" turned OFF for every app?","每個 App 的「安裝不明應用程式」都是關閉的嗎？","Settings → Apps → Special app access → Install unknown apps: everything should say Not allowed. This blocks fake .apk apps. 設定→應用程式→特殊應用程式存取權→安裝不明應用程式。"],
- ["Under Accessibility, do you recognise every installed service?","「無障礙」中安裝的服務都是您認識的嗎？","Settings → Accessibility → Installed / Downloaded apps. Banking trojans hide here to read your screen and codes. Turn off and uninstall anything unknown. 設定→無障礙→已下載的應用程式；這是銀行木馬最愛的權限。"],
- ["Under Device admin apps, is there nothing you don't recognise?","「裝置管理應用程式」中沒有不認識的 App？","Settings → Security → More security settings → Device admin apps (names vary by brand). Unknown entries can stop you uninstalling malware. 設定→安全性→裝置管理應用程式。"],
- ["Do you use a PIN, password or pattern of 6+ digits plus fingerprint/face?","是否使用 6 位數以上 PIN／密碼並開啟指紋或臉部辨識？","Settings → Security → Screen lock. 設定→安全性→螢幕鎖定。"],
- ["Is two-step verification on for your Google account?","Google 帳號是否開啟兩步驟驗證？","Settings → Google → Manage your Google Account → Security → 2-Step Verification. 設定→Google→安全性→兩步驟驗證。"],
- ["Are only apps you trust allowed to read SMS and notifications?","只有信任的 App 能讀取簡訊與通知？","Settings → Security & privacy → Privacy → Permission manager → SMS, and Special app access → Notification access. Codes arrive by SMS. 設定→權限管理員→簡訊／通知存取權。"],
- ["Is Find My Device on?","是否開啟「尋找我的裝置」？","Settings → Google → Find My Device: On. 設定→Google→尋找我的裝置。"],
- ["Are all your apps from Google Play (or your phone maker's store)?","App 是否都來自 Google Play 或原廠商店？","Delete apps you don't recognise, especially ones with a generic name and icon. 刪除不認識的 App。"]]};
-let phoneOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)?"ios":"android";
-const pAns={ios:{},android:{}};
-function drawPhone(){const Q=PHONE_Q[phoneOS],A=pAns[phoneOS];
-  document.querySelectorAll("#phoneBar button").forEach(b=>b.classList.toggle("on",b.dataset.p===phoneOS));
-  document.getElementById("pqs").innerHTML=Q.map((q,i)=>`<div class="q"><div class="txt">${i+1}. ${esc(q[0])}<div class="muted">${esc(q[1])}</div></div>
-   <div class="opts"><button data-pi="${i}" data-a="1" class="${A[i]===1?"yes":""}">Yes 是</button><button data-pi="${i}" data-a="0" class="${A[i]===0?"no":""}">No 否</button></div></div>`).join("");
-  const done=Object.keys(A).length,yes=Object.values(A).filter(v=>v===1).length,out=document.getElementById("phoneOut");
-  if(done<Q.length){out.innerHTML=`<div class="muted" style="margin-top:8px">${done}/${Q.length} answered · Not sure? Answer No and follow the steps. 不確定請選「否」並照步驟檢查。</div>`;return}
-  const msg=yes>=9?["#18794e",`Well protected: ${yes}/10 · 保護良好 (not a guarantee 不代表絕對安全)`]:yes>=6?["#b98900",`Some gaps: ${yes}/10 · 有些地方需要加強`]:["#b42318",`High risk: ${yes}/10 · 風險偏高，請優先改善`];
-  const todo=Q.map((q,i)=>A[i]===0?`<div class="f"><span class="t">${i+1}. ${esc(q[0])}</span><div class="rec">${esc(q[2])}</div></div>`:"").join("");
-  out.innerHTML=`<div class="banner" style="background:${msg[0]}">${msg[1]}</div>`+(todo?`<div class="card" style="padding:6px 16px"><b style="display:block;margin-top:10px">How to fix 改善步驟</b>${todo}</div>`:"")+
-   `<div class="muted" style="margin-top:8px">Menu names differ a little between phone brands and versions. 各品牌與版本的選單名稱可能略有不同。Worried someone controls your phone? Ask for an HCG technician check (see Full version). 懷疑手機被控制？可預約 HCG 技術檢查。</div>`}
-document.getElementById("pqs").addEventListener("click",e=>{const b=e.target.closest("button[data-pi]");if(!b)return;pAns[phoneOS][b.dataset.pi]=+b.dataset.a;drawPhone()});
-document.getElementById("phoneBar").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;phoneOS=b.dataset.p;drawPhone()});
-document.getElementById("msgBtn").onclick=runMsg;
-document.getElementById("msgPaste").onclick=()=>{if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(t=>{document.getElementById("msgIn").value=t;runMsg()}).catch(()=>document.getElementById("msgIn").focus());else document.getElementById("msgIn").focus()};
-drawPhone();
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
-</script>
+<script>const I18N = {};</script>
+<script src="i18n/en.js"></script>
+<script src="i18n/zh.js"></script>
+<script src="i18n/ja.js"></script>
+<script src="i18n/ko.js"></script>
+<script src="i18n/fr.js"></script>
+<script src="i18n/de.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/it.js"></script>
+<script src="i18n/pt.js"></script>
+<script src="i18n/nl.js"></script>
+<script src="detect.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
