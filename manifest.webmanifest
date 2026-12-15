@@ -1,0 +1,16 @@
+{
+  "name": "HCG Web · Holistic Cybersecurity Guardian",
+  "short_name": "HCG",
+  "description": "Free security checks for phones and computers: scam messages, fake links, phishing emails and a phone safety check.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#14213d",
+  "lang": "en",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
