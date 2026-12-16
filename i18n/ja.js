@@ -67,6 +67,7 @@ puny_t: "{ctx}が偽装ドメイン（punycode）を使っています", puny_d:
 nonlatin_t: "{ctx}のドメインにラテン文字に似た外国文字が含まれています",
 brandnot_t: "{ctx}は「{b}」の名前を使っていますが、{p} ではありません", brandnot_d: "このアドレスの本当の持ち主は「{reg}」です。ブランド名が別のドメインの前や中にあっても、公式の証明にはなりません。", brandnot_r: "{p} を自分で開いてください（入力するか公式アプリを使用）。",
 imitate_t: "{ctx}のドメインが {p} を真似ています", imitate_d: "「{reg}」は公式の「{p}」と {n} 文字違います。", imitate_sk: "似た文字（rn→m、1→l、0→o）が使われています。", imitate_r: "何も入力しないでください。本物は {p} だけです。",
+ch_what: "変更点：{list}。", ch_cmp: "比較：{m}  と  {b}（変えられた文字に印を付けています）。", ch_look: "「{f}」（{fn}）が「{r}」（{rn}）のふりをしています", ch_sub: "「{r}」（{rn}）の代わりに「{f}」（{fn}）", ch_swap: "「{f}」が入れ替わっています（正しくは「{r}」）", ch_extra: "余分な文字「{f}」", ch_missing: "文字「{r}」が抜けています", ch_times: "（{k} 回）", cn_num: "数字の {c}", cn_small: "小文字の {C}", cn_cap: "大文字の {C}", cn_smalls: "小文字の {list}", cn_hyphen: "ハイフン", cn_sign: "記号 {c}",
 risktld_t: "{ctx}が危険度の高いドメイン末尾 .{tld} を使っています", risktld_d: "詐欺サイトがよく使う安価なドメイン末尾です。",
 short_t: "{ctx}は本当の行き先を隠す短縮URLです", short_r: "まず展開する（例：checkshorturl.com）か、開かないでください。",
 bait_t: "{ctx}のドメインに誘い文句（verify、secure、login…）が含まれています",

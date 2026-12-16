@@ -67,6 +67,7 @@ puny_t: "{ctx} usa um domínio disfarçado (punycode)", puny_d: "{host} aparece 
 nonlatin_t: "{ctx} contém letras não latinas enganadoras",
 brandnot_t: "{ctx} usa o nome «{b}» mas NÃO é {p}", brandnot_d: "O verdadeiro dono deste endereço é «{reg}». Um nome de marca à frente ou dentro de outro domínio não prova nada.", brandnot_r: "Abra {p} você mesmo (escreva-o ou use a app oficial).",
 imitate_t: "{ctx} imita {p}", imitate_d: "«{reg}» difere do oficial «{p}» em {n} carácter(es).", imitate_sk: " Usa letras parecidas (rn→m, 1→l, 0→o).", imitate_r: "Não introduza nada. O único site verdadeiro é {p}.",
+ch_what: "O que mudou: {list}.", ch_cmp: "Compare: {m}  com  {b}  (as letras alteradas estão marcadas).", ch_look: "«{f}» ({fn}) finge ser «{r}» ({rn})", ch_sub: "«{f}» ({fn}) em vez de «{r}» ({rn})", ch_swap: "«{f}» trocado (o verdadeiro: «{r}»)", ch_extra: "letra a mais «{f}»", ch_missing: "falta a letra «{r}»", ch_times: " ({k} vezes)", cn_num: "o número {c}", cn_small: "o {C} minúsculo", cn_cap: "o {C} maiúsculo", cn_smalls: "as minúsculas {list}", cn_hyphen: "um hífen", cn_sign: "o sinal {c}",
 risktld_t: "{ctx} usa uma terminação de domínio de alto risco .{tld}", risktld_d: "Terminações baratas muito usadas por sites de burla.",
 short_t: "{ctx} é um link encurtado que esconde o destino real", short_r: "Expanda-o primeiro (por exemplo em checkshorturl.com) ou não o abra.",
 bait_t: "{ctx} contém palavras-isco (verify, secure, login…)",

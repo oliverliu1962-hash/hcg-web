@@ -67,6 +67,7 @@ puny_t: "{ctx} usa un dominio camuffato (punycode)", puny_d: "{host} viene mostr
 nonlatin_t: "{ctx} contiene lettere non latine ingannevoli",
 brandnot_t: "{ctx} usa il nome «{b}» ma NON è {p}", brandnot_d: "Il vero proprietario di questo indirizzo è «{reg}». Un nome di marchio davanti o dentro un altro dominio non prova nulla.", brandnot_r: "Apri {p} da solo (scrivilo o usa l'app ufficiale).",
 imitate_t: "{ctx} imita {p}", imitate_d: "«{reg}» differisce dall'ufficiale «{p}» per {n} carattere/i.", imitate_sk: " Usa lettere simili (rn→m, 1→l, 0→o).", imitate_r: "Non inserire nulla. L'unico sito vero è {p}.",
+ch_what: "Cosa è cambiato: {list}.", ch_cmp: "Confronta: {m}  con  {b}  (le lettere cambiate sono evidenziate).", ch_look: "«{f}» ({fn}) si finge «{r}» ({rn})", ch_sub: "«{f}» ({fn}) al posto di «{r}» ({rn})", ch_swap: "«{f}» invertito (quello vero: «{r}»)", ch_extra: "lettera in più «{f}»", ch_missing: "manca la lettera «{r}»", ch_times: " ({k} volte)", cn_num: "il numero {c}", cn_small: "la {C} minuscola", cn_cap: "la {C} maiuscola", cn_smalls: "le minuscole {list}", cn_hyphen: "un trattino", cn_sign: "il segno {c}",
 risktld_t: "{ctx} usa un'estensione di dominio a rischio .{tld}", risktld_d: "Estensioni economiche molto usate dai siti truffa.",
 short_t: "{ctx} è un link abbreviato che nasconde la vera destinazione", short_r: "Espandilo prima (ad esempio su checkshorturl.com) o non aprirlo.",
 bait_t: "{ctx} contiene parole esca (verify, secure, login…)",

@@ -67,6 +67,7 @@ puny_t: "{ctx}使用偽裝的國際化網域（punycode）", puny_d: "{host} 會
 nonlatin_t: "{ctx}網域含有外文相似字母",
 brandnot_t: "{ctx}使用「{b}」的名稱，但不是 {p}", brandnot_d: "這個網址真正的擁有者是「{reg}」。品牌名稱出現在別人的網域前面或裡面，不代表是官方網站。", brandnot_r: "請自行開啟 {p}（自己輸入或使用官方 App）。",
 imitate_t: "{ctx}網域仿冒 {p}", imitate_d: "「{reg}」與官方的「{p}」相差 {n} 個字元。", imitate_sk: "使用了相似字母（rn→m、1→l、0→o）。", imitate_r: "請勿輸入任何資料。真正的網站只有 {p}。",
+ch_what: "改了哪裡：{list}。", ch_cmp: "對照：{m}  與  {b}（被改的字母已標出）。", ch_look: "「{f}」（{fn}）假裝成「{r}」（{rn}）", ch_sub: "用「{f}」（{fn}）代替「{r}」（{rn}）", ch_swap: "「{f}」前後對調（正確是「{r}」）", ch_extra: "多了字母「{f}」", ch_missing: "少了字母「{r}」", ch_times: "（{k} 次）", cn_num: "數字 {c}", cn_small: "小寫字母 {C}", cn_cap: "大寫字母 {C}", cn_smalls: "小寫字母 {list}", cn_hyphen: "連字號", cn_sign: "符號 {c}",
 risktld_t: "{ctx}使用高風險網域結尾 .{tld}", risktld_d: "詐騙網站常用的便宜網域結尾。",
 short_t: "{ctx}是會隱藏真正目的地的短網址", short_r: "先展開短網址（例如 checkshorturl.com），或乾脆不要開。",
 bait_t: "{ctx}網域含誘餌字（verify、secure、login…）",

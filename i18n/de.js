@@ -67,6 +67,7 @@ puny_t: "{ctx} nutzt eine getarnte Domain (Punycode)", puny_d: "{host} wird als 
 nonlatin_t: "{ctx} enthält täuschend ähnliche nicht-lateinische Buchstaben",
 brandnot_t: "{ctx} nutzt den Namen „{b}“, ist aber NICHT {p}", brandnot_d: "Der echte Eigentümer dieser Adresse ist „{reg}“. Ein Markenname vor oder in einer anderen Domain beweist nichts.", brandnot_r: "Öffnen Sie {p} selbst (eintippen oder offizielle App nutzen).",
 imitate_t: "{ctx} ahmt {p} nach", imitate_d: "„{reg}“ unterscheidet sich vom offiziellen „{p}“ um {n} Zeichen.", imitate_sk: " Es nutzt ähnlich aussehende Buchstaben (rn→m, 1→l, 0→o).", imitate_r: "Geben Sie nichts ein. Die einzige echte Seite ist {p}.",
+ch_what: "Was geändert wurde: {list}.", ch_cmp: "Vergleich: {m}  gegen  {b}  (geänderte Buchstaben sind markiert).", ch_look: "„{f}“ ({fn}) gibt sich als „{r}“ ({rn}) aus", ch_sub: "„{f}“ ({fn}) statt „{r}“ ({rn})", ch_swap: "„{f}“ vertauscht (richtig: „{r}“)", ch_extra: "zusätzlicher Buchstabe „{f}“", ch_missing: "fehlender Buchstabe „{r}“", ch_times: " ({k}-mal)", cn_num: "die Ziffer {c}", cn_small: "kleines {C}", cn_cap: "großes {C}", cn_smalls: "die Kleinbuchstaben {list}", cn_hyphen: "ein Bindestrich", cn_sign: "das Zeichen {c}",
 risktld_t: "{ctx} nutzt eine riskante Domain-Endung .{tld}", risktld_d: "Billige Endungen, die Betrugsseiten oft verwenden.",
 short_t: "{ctx} ist ein Kurzlink, der das echte Ziel verbirgt", short_r: "Erst auflösen (z. B. auf checkshorturl.com) oder nicht öffnen.",
 bait_t: "{ctx} enthält Köderwörter (verify, secure, login…)",

@@ -67,6 +67,7 @@ puny_t: "{ctx} gebruikt een vermomd domein (punycode)", puny_d: "{host} wordt ge
 nonlatin_t: "{ctx} bevat misleidende niet-Latijnse letters",
 brandnot_t: "{ctx} gebruikt de naam „{b}” maar is NIET {p}", brandnot_d: "De echte eigenaar van dit adres is „{reg}”. Een merknaam vóór of in een ander domein bewijst niets.", brandnot_r: "Open {p} zelf (typ het in, of gebruik de officiële app).",
 imitate_t: "{ctx} doet zich voor als {p}", imitate_d: "„{reg}” verschilt van het officiële „{p}” in {n} teken(s).", imitate_sk: " Er worden letters gebruikt die erop lijken (rn→m, 1→l, 0→o).", imitate_r: "Vul niets in. De enige echte site is {p}.",
+ch_what: "Wat er veranderd is: {list}.", ch_cmp: "Vergelijk: {m}  met  {b}  (veranderde letters zijn gemarkeerd).", ch_look: "‘{f}’ ({fn}) doet zich voor als ‘{r}’ ({rn})", ch_sub: "‘{f}’ ({fn}) in plaats van ‘{r}’ ({rn})", ch_swap: "‘{f}’ omgedraaid (echt: ‘{r}’)", ch_extra: "extra letter ‘{f}’", ch_missing: "ontbrekende letter ‘{r}’", ch_times: " ({k} keer)", cn_num: "het cijfer {c}", cn_small: "kleine letter {C}", cn_cap: "hoofdletter {C}", cn_smalls: "kleine letters {list}", cn_hyphen: "een streepje", cn_sign: "het teken {c}",
 risktld_t: "{ctx} gebruikt een risicovolle domeinextensie .{tld}", risktld_d: "Goedkope extensies die oplichtingssites veel gebruiken.",
 short_t: "{ctx} is een verkorte link die de echte bestemming verbergt", short_r: "Vouw hem eerst uit (bijvoorbeeld op checkshorturl.com) of open hem niet.",
 bait_t: "{ctx} bevat lokwoorden (verify, secure, login…)",

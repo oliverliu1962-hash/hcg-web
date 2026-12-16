@@ -67,6 +67,7 @@ puny_t: "{ctx} uses a disguised (punycode) domain", puny_d: "{host} is displayed
 nonlatin_t: "{ctx} domain contains non-Latin look-alike letters",
 brandnot_t: "{ctx} uses the name “{b}” but is NOT {p}", brandnot_d: "The real owner of this address is “{reg}”. A brand name in front of, or inside, another domain proves nothing.", brandnot_r: "Open {p} yourself (type it, or use the official app).",
 imitate_t: "{ctx} domain imitates {p}", imitate_d: "“{reg}” differs from the official “{p}” by {n} character(s).", imitate_sk: " It uses look-alike letters (rn→m, 1→l, 0→o).", imitate_r: "Do not enter anything. The only real site is {p}.",
+ch_what: "What changed: {list}.", ch_cmp: "Compare: {m}  vs  {b}  (changed letters are marked).", ch_look: "“{f}” ({fn}) pretends to be “{r}” ({rn})", ch_sub: "“{f}” ({fn}) instead of “{r}” ({rn})", ch_swap: "“{f}” swapped (real: “{r}”)", ch_extra: "extra letter “{f}”", ch_missing: "missing letter “{r}”", ch_times: " ({k} times)", cn_num: "the number {c}", cn_small: "small letter {C}", cn_cap: "capital letter {C}", cn_smalls: "small letters {list}", cn_hyphen: "a hyphen", cn_sign: "the sign {c}",
 risktld_t: "{ctx} uses a high-risk domain ending .{tld}", risktld_d: "Cheap endings that scam sites use a lot.",
 short_t: "{ctx} is a short link that hides the real destination", short_r: "Expand it first (for example at checkshorturl.com), or don't open it.",
 bait_t: "{ctx} domain uses bait words (verify, secure, login…)",

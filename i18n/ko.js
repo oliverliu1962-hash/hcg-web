@@ -67,6 +67,7 @@ puny_t: "{ctx}가 위장 도메인(punycode)을 사용합니다", puny_d: "{host
 nonlatin_t: "{ctx} 도메인에 비슷하게 생긴 외국 문자가 있습니다",
 brandnot_t: "{ctx}가 「{b}」 이름을 쓰지만 {p} 가 아닙니다", brandnot_d: "이 주소의 실제 주인은 「{reg}」 입니다. 다른 도메인 앞이나 안에 있는 브랜드 이름은 아무것도 증명하지 않습니다.", brandnot_r: "{p} 를 직접 여세요 (직접 입력하거나 공식 앱 사용).",
 imitate_t: "{ctx} 도메인이 {p} 를 흉내 냅니다", imitate_d: "「{reg}」 는 공식 「{p}」 와 {n} 글자 다릅니다.", imitate_sk: " 비슷한 글자(rn→m, 1→l, 0→o)를 씁니다.", imitate_r: "아무것도 입력하지 마세요. 진짜 사이트는 {p} 뿐입니다.",
+ch_what: "바뀐 곳: {list}.", ch_cmp: "비교: {m}  vs  {b} (바뀐 글자는 표시되어 있습니다).", ch_look: "“{f}”({fn})가 “{r}”({rn})인 척합니다", ch_sub: "“{r}”({rn}) 대신 “{f}”({fn})", ch_swap: "“{f}” 순서가 바뀜 (원래: “{r}”)", ch_extra: "글자 “{f}” 추가됨", ch_missing: "글자 “{r}” 빠짐", ch_times: " ({k}번)", cn_num: "숫자 {c}", cn_small: "소문자 {C}", cn_cap: "대문자 {C}", cn_smalls: "소문자 {list}", cn_hyphen: "하이픈", cn_sign: "기호 {c}",
 risktld_t: "{ctx}가 위험도 높은 도메인 끝 .{tld} 을 씁니다", risktld_d: "사기 사이트가 많이 쓰는 저렴한 도메인 끝입니다.",
 short_t: "{ctx}는 실제 목적지를 숨기는 단축 링크입니다", short_r: "먼저 펼쳐 보거나(예: checkshorturl.com) 열지 마세요.",
 bait_t: "{ctx} 도메인에 미끼 단어(verify, secure, login…)가 있습니다",
