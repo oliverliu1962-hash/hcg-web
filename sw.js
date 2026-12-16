@@ -1,6 +1,6 @@
 // HCG Web offline support: keeps a copy of the page so the checks work without internet.
 // Change VERSION whenever any file changes, so phones pick up the new version.
-const VERSION = "hcg-web-0.3";
+const VERSION = "hcg-web-0.4";
 const FILES = ["./", "index.html", "app.js", "core.js", "detect.js", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   ...["en", "zh", "ja", "ko", "fr", "de", "es", "it", "pt", "nl"].map(l => `i18n/${l}.js`)];

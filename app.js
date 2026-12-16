@@ -31,11 +31,31 @@ const VCOL = {DANGEROUS: "#b42318", SUSPICIOUS: "#b98900", OK: "#18794e"};
 function banner(v, sc) {
   return `<div class="banner" style="background:${VCOL[v]}">${t("v_" + v)}<div class="sub">${t("risk", {s: sc})}</div></div>`;
 }
+/* "'1' (the number 1) pretends to be 'l' (small letter L)" — names each character, because in many fonts
+   1 / l / I and 0 / O look the same. */
+function charName(c) {
+  if (c.length > 1) return /^[a-z]+$/.test(c) ? t("cn_smalls", {list: c.split("").join(" + ")}) : c.split("").map(charName).join(" + ");
+  if (/[0-9]/.test(c)) return t("cn_num", {c});
+  if (/[a-z]/.test(c)) return t("cn_small", {C: c.toUpperCase()});
+  if (/[A-Z]/.test(c)) return t("cn_cap", {C: c});
+  return c === "-" ? t("cn_hyphen") : t("cn_sign", {c});
+}
+function changesHtml(p) {
+  const list = p.ops.map(o => {
+    const L = x => new String(x);   // letters are never looked up as text keys ("no" stays "no")
+    const s = t("ch_" + o.op, {f: L(o.f), r: L(o.r), fn: o.f ? charName(o.f) : "", rn: o.r ? charName(o.r) : ""});
+    return s + (o.k > 1 ? t("ch_times", {k: o.k}) : "");
+  }).join("; ");
+  const marked = esc(p.marked).replace(/\[([^\]]*)\]/g, '<mark class="chg">$1</mark>');
+  return t("ch_what", {list: "\u0001"}).replace("\u0001", list) + "<br>" +
+         t("ch_cmp", {m: "\u0002", b: "\u0003"}).replace("\u0002", `<span class="cmp">${marked}</span>`)
+                                            .replace("\u0003", `<span class="cmp">${esc(p.b)}</span>`);
+}
 function renderFindings(fs) {
   if (!fs.length) return "";
   return `<div class="card list">${fs.map(f => {
     let d = has(f.key + "_d") ? t(f.key + "_d", f.p) : "";
-    if (f.key === "imitate" && f.p.sk) d += t("imitate_sk");
+    if (f.key === "imitate") d += f.p.ops && f.p.ops.length ? " " + changesHtml(f.p) : (f.p.sk ? t("imitate_sk") : "");
     const r = has(f.key + "_r") ? t(f.key + "_r", f.p) : "";
     return `<div class="f"><span class="sev" style="background:${COLOR[f.severity]}">${t("sev_" + f.severity)}</span><span class="t">${t(f.key + "_t", f.p)}</span>
       ${d ? `<div class="d">${d}</div>` : ""}${r ? `<div class="rec">${r}</div>` : ""}

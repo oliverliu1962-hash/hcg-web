@@ -64,6 +64,24 @@ function osa(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i]}for(let j=0;j
     d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
     if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
 
+/* How a fake name differs from the real one, letter by letter (paypa1 vs paypal).
+   Returns {ops:[{op,f,r,k}], marked:"paypa[1]"}; op = look | sub | swap | extra | missing */
+const HOMO=[["rn","m"],["vv","w"],["0","o"],["1","l"],["i","l"],["l","i"],["3","e"],["5","s"],["7","t"],["4","a"],["8","b"],["9","g"],["1","i"],["0","q"]];
+function letterChanges(fake,real){fake=fake.toLowerCase();real=real.toLowerCase();
+  const n=fake.length,m=real.length,INF=1e9,d=[],bk=[];
+  for(let i=0;i<=n;i++){d.push(new Array(m+1).fill(INF));bk.push(new Array(m+1).fill(null))}d[0][0]=0;
+  for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){if(d[i][j]>=INF)continue;const c=[];
+    if(i<n&&j<m)c.push([i+1,j+1,fake[i]===real[j]?0:1,fake[i]===real[j]?"same":"sub"]);
+    for(const [a,b] of HOMO)if(fake.startsWith(a,i)&&real.startsWith(b,j))c.push([i+a.length,j+b.length,0.5,"look"]);
+    if(i+1<n&&j+1<m&&fake[i]===real[j+1]&&fake[i+1]===real[j]&&fake[i]!==fake[i+1])c.push([i+2,j+2,1,"swap"]);
+    if(i<n)c.push([i+1,j,1,"extra"]);if(j<m)c.push([i,j+1,1,"missing"]);
+    for(const [ni,nj,cost,op] of c)if(d[i][j]+cost<=d[ni][nj]){d[ni][nj]=d[i][j]+cost;bk[ni][nj]=[i,j,op]}}
+  const steps=[];let i=n,j=m;while(i||j){const [pi,pj,op]=bk[i][j];steps.unshift([op,fake.slice(pi,i),real.slice(pj,j)]);i=pi;j=pj}
+  const ops=[];let marked="";
+  for(const [op,f,r] of steps){if(op==="same"){marked+=f;continue}marked+="["+(f||"_")+"]";
+    const same=ops.find(o=>o.op===op&&o.f===f&&o.r===r);if(same)same.k++;else ops.push({op,f,r,k:1})}
+  return {ops,marked}}
+
 function checkDomain(host,ctx="c_link"){
   const out=[];host=host.toLowerCase().replace(/^\.+|\.+$/g,"");if(!host)return out;
   let shown=host;
@@ -73,8 +91,13 @@ function checkDomain(host,ctx="c_link"){
   const reg=registrable(shown),label=reg.split(".")[0],tld=reg.split(".").pop(),tokens=new Set(shown.split(/[.\-_]/));
   for(const p of PROTECTED){const b=brand(p);if(b.length<3||["gov","com","org","post","165"].includes(b))continue;
     if(tokens.has(b)||(b.length>=5&&shown.includes(b))){out.push(F("HIGH","brandnot",{ctx,b,p,reg},[shown]));break}
-    if(label.length>=5&&b.length>=5){const dist=osa(label,b),sk=skeleton(label)===skeleton(b);
-      if(sk||dist===1||(dist===2&&b.length>=8)){out.push(F("CRITICAL","imitate",{ctx,p,reg,n:Math.max(dist,1),sk},[shown]));break}}}
+    if(b.length>=5){let hit=null,dist=0,sk=false;
+      // the whole name, and each part of a hyphenated name (rnicrosoft-support.com)
+      for(const part of [label,...(label.includes("-")?label.split("-"):[])]){if(part.length<5||part===b)continue;
+        const d2=osa(part,b),s2=skeleton(part)===skeleton(b);
+        if(s2||d2===1||(d2===2&&b.length>=8)){hit=part;dist=d2;sk=s2;break}}
+      if(hit){const lc=letterChanges(hit,b);
+        out.push(F("CRITICAL","imitate",{ctx,p,reg,n:Math.max(dist,1),sk,b,ops:lc.ops,marked:lc.marked},[shown]));break}}}
   if(RISKY_TLD.has(tld)){out.forEach(f=>{if(f.key==="brandnot")f.severity="CRITICAL"});out.push(F("MEDIUM","risktld",{ctx,tld},[shown]))}
   if(SHORT.has(reg))out.push(F("MEDIUM","short",{ctx},[shown]));
   if(/(verify|secure|login|signin|account|update|confirm|wallet|unlock|support|service)[.\-]|[.\-](verify|secure|login|signin|account|update|confirm|wallet|unlock)/.test(shown))
