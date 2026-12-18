@@ -71,6 +71,10 @@ h_batt_other: "Ordinateur portable : Windows → lancez  powercfg /batteryreport
 h_batt_q: "L'état de la batterie est-il « Normal » ou à 80 % ou plus ?",
 h_batt_bad: "état de la batterie sous 80 % ou « Service »",
 h_sum_n: "{n} tests faits sur {t}", h_copy: "Copier le résumé (à envoyer à un technicien)",
+h_os_dead: "{v} ne reçoit plus de mises à jour de sécurité (le dernier correctif d'Android 9 date de janvier 2022, et Chrome a cessé de s'y mettre à jour en 2025). Gardez-le pour des usages simples, mais pas pour la banque, les paiements, l'e-mail ou les mots de passe enregistrés. Un navigateur encore mis à jour (par exemple Firefox, si le Play Store le propose) réduit un peu le risque ; seul un téléphone plus récent le règle vraiment.",
+h_os_old: "{v} ne reçoit peut-être plus de mises à jour de sécurité. Vérifiez Paramètres → Sécurité (ou À propos du téléphone) → « Niveau du correctif de sécurité Android » : si cette date a plus d'un an, considérez ce téléphone comme non suivi et évitez la banque et les paiements.",
+h_ios_old: "{v} est ancien et ne reçoit peut-être plus de mises à jour de sécurité. Vérifiez Réglages → Général → Mise à jour logicielle ; si aucun iOS plus récent n'est proposé, cet iPhone n'est plus suivi et ne doit pas servir pour la banque ni les paiements.",
+h_os_short: "{v} : n'est plus à jour",
 hq: [
  ["La batterie n'est pas gonflée : l'écran et le dos sont bien à plat, rien ne se soulève.", "<b>Arrêtez tout de suite d'utiliser et de charger le téléphone.</b> Une batterie gonflée peut prendre feu. Ne l'appuyez pas et ne la percez pas ; apportez le téléphone chez un réparateur."],
  ["Le téléphone charge normalement, même quand on bouge un peu le câble.", "Éteignez le téléphone et nettoyez doucement le port de charge avec un cure-dent en bois. Essayez un autre bon câble et chargeur. Si le contact reste lâche, le port doit être réparé."],

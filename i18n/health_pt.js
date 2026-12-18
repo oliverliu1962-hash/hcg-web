@@ -71,6 +71,10 @@ h_batt_other: "Portátil: Windows → execute  powercfg /batteryreport  na Linha
 h_batt_q: "O estado da bateria é «Normal» ou de 80% ou mais?",
 h_batt_bad: "estado da bateria abaixo de 80% ou «Assistência»",
 h_sum_n: "{n} de {t} testes feitos", h_copy: "Copiar resumo (para enviar a um técnico)",
+h_os_dead: "{v} já não recebe atualizações de segurança (a última correção do Android 9 foi em janeiro de 2022, e o Chrome deixou de se atualizar nele em 2025). Pode continuar a usá-lo para coisas simples, mas não para banco, pagamentos, e-mail ou palavras-passe guardadas. Um navegador que ainda se atualize (por exemplo o Firefox, se a Play Store o oferecer) reduz um pouco o risco; só um telemóvel mais recente o resolve.",
+h_os_old: "{v} pode já não receber atualizações de segurança. Veja Definições → Segurança (ou Acerca do telefone) → «Nível de patch de segurança do Android»: se a data tiver mais de um ano, considere o telemóvel sem suporte e evite banco e pagamentos.",
+h_ios_old: "{v} é antigo e pode já não receber atualizações de segurança. Veja Definições → Geral → Atualização de software; se não houver um iOS mais recente, este iPhone já não tem suporte e não deve ser usado para banco ou pagamentos.",
+h_os_short: "{v}: já não está atualizado",
 hq: [
  ["A bateria não está inchada: o ecrã e a traseira estão planos, nada se levanta.", "<b>Pare já de usar e carregar o telemóvel.</b> Uma bateria inchada pode pegar fogo. Não a pressione nem a fure; leve o telemóvel a uma loja de reparação."],
  ["O telemóvel carrega normalmente, mesmo mexendo um pouco no cabo.", "Desligue o telemóvel e limpe com cuidado a porta de carregamento com um palito de madeira. Experimente outro bom cabo e carregador. Se continuar solta, a porta precisa de reparação."],

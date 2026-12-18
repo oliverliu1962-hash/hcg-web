@@ -71,6 +71,10 @@ h_batt_other: "Laptop: Windows → voer  powercfg /batteryreport  uit in de opdr
 h_batt_q: "Is de batterijconditie ‘Normaal’ of 80% of meer?",
 h_batt_bad: "batterijconditie onder 80% of ‘Service’",
 h_sum_n: "{n} van {t} tests gedaan", h_copy: "Samenvatting kopiëren (om naar een technicus te sturen)",
+h_os_dead: "{v} krijgt geen beveiligingsupdates meer (de laatste beveiligingspatch voor Android 9 was in januari 2022, en Chrome wordt er sinds 2025 niet meer op bijgewerkt). Gebruik hem gerust voor eenvoudige dingen, maar niet voor bankieren, betalingen, e-mail of opgeslagen wachtwoorden. Een browser die nog updates krijgt (bijvoorbeeld Firefox, als de Play Store die aanbiedt) verkleint het risico iets; alleen een nieuwere telefoon lost het echt op.",
+h_os_old: "{v} krijgt mogelijk geen beveiligingsupdates meer. Kijk bij Instellingen → Beveiliging (of Over de telefoon) → ‘Niveau Android-beveiligingspatch’: is die datum ouder dan een jaar, beschouw de telefoon dan als niet meer ondersteund en gebruik hem niet voor bankieren en betalingen.",
+h_ios_old: "{v} is oud en krijgt mogelijk geen beveiligingsupdates meer. Kijk bij Instellingen → Algemeen → Software-update; wordt er geen nieuwere iOS aangeboden, dan wordt deze iPhone niet meer ondersteund en hoort hij niet gebruikt te worden voor bankieren of betalingen.",
+h_os_short: "{v}: niet meer bijgewerkt",
 hq: [
  ["De batterij is niet opgezwollen: scherm en achterkant liggen vlak, er komt niets omhoog.", "<b>Stop nu met gebruiken en opladen.</b> Een opgezwollen batterij kan vlam vatten. Niet indrukken of doorprikken; breng de telefoon naar een reparatiewinkel."],
  ["De telefoon laadt normaal op, ook als de kabel een beetje beweegt.", "Zet de telefoon uit en maak de laadpoort voorzichtig schoon met een houten tandenstoker. Probeer een andere goede kabel en lader. Blijft het los, dan moet de poort gerepareerd worden."],

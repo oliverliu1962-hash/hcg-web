@@ -71,6 +71,10 @@ h_batt_other: "Portatile: Windows → esegui  powercfg /batteryreport  nel Promp
 h_batt_q: "Lo stato della batteria è «Normale» o all'80% o più?",
 h_batt_bad: "stato della batteria sotto l'80% o «Assistenza»",
 h_sum_n: "{n} test su {t} eseguiti", h_copy: "Copia il riepilogo (da inviare a un tecnico)",
+h_os_dead: "{v} non riceve più aggiornamenti di sicurezza (l'ultima patch di Android 9 è di gennaio 2022, e Chrome ha smesso di aggiornarsi su di esso nel 2025). Si può ancora usare per cose semplici, ma non per banca, pagamenti, e-mail o password salvate. Un browser che si aggiorna ancora (per esempio Firefox, se il Play Store lo offre) riduce un po' il rischio; solo un telefono più recente lo risolve davvero.",
+h_os_old: "{v} potrebbe non ricevere più aggiornamenti di sicurezza. Controlla Impostazioni → Sicurezza (o Info telefono) → «Livello patch di sicurezza Android»: se la data ha più di un anno, considera il telefono non più supportato ed evita banca e pagamenti.",
+h_ios_old: "{v} è vecchio e potrebbe non ricevere più aggiornamenti di sicurezza. Controlla Impostazioni → Generali → Aggiornamento software; se non c'è un iOS più recente, questo iPhone non è più supportato e non va usato per banca o pagamenti.",
+h_os_short: "{v}: non più aggiornato",
 hq: [
  ["La batteria non è gonfia: schermo e retro sono piatti, nulla si solleva.", "<b>Smetti subito di usare e caricare il telefono.</b> Una batteria gonfia può prendere fuoco. Non premerla né forarla; porta il telefono in un centro riparazioni."],
  ["Il telefono si carica normalmente, anche muovendo un po' il cavo.", "Spegni il telefono e pulisci delicatamente la porta di ricarica con uno stuzzicadenti di legno. Prova un altro cavo e caricatore buoni. Se resta allentata, la porta va riparata."],

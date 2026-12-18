@@ -71,6 +71,10 @@ h_batt_other: "Laptop: Windows → in der Eingabeaufforderung  powercfg /battery
 h_batt_q: "Ist der Akkuzustand „Normal“ oder 80 % oder mehr?",
 h_batt_bad: "Akkuzustand unter 80 % oder „Service“",
 h_sum_n: "{n} von {t} Tests erledigt", h_copy: "Zusammenfassung kopieren (an einen Techniker senden)",
+h_os_dead: "{v} bekommt keine Sicherheitsupdates mehr (die letzte Sicherheitskorrektur für Android 9 kam im Januar 2022, und Chrome wird seit 2025 darauf nicht mehr aktualisiert). Für einfache Dinge weiter nutzbar, aber nicht für Onlinebanking, Zahlungen, E-Mail oder gespeicherte Passwörter. Ein Browser, der noch Updates bekommt (z. B. Firefox, falls der Play Store ihn anbietet), senkt das Risiko etwas; wirklich lösen kann es nur ein neueres Handy.",
+h_os_old: "{v} bekommt möglicherweise keine Sicherheitsupdates mehr. Prüfen Sie Einstellungen → Sicherheit (oder Über das Telefon) → „Stand der Android-Sicherheitsupdates“: Ist das Datum älter als ein Jahr, gilt das Handy als nicht mehr unterstützt; dann kein Onlinebanking und keine Zahlungen darauf.",
+h_ios_old: "{v} ist alt und bekommt möglicherweise keine Sicherheitsupdates mehr. Prüfen Sie Einstellungen → Allgemein → Softwareupdate; wird kein neueres iOS angeboten, wird dieses iPhone nicht mehr unterstützt und sollte nicht für Onlinebanking oder Zahlungen dienen.",
+h_os_short: "{v}: nicht mehr aktuell",
 hq: [
  ["Der Akku ist nicht aufgebläht: Bildschirm und Rückseite liegen flach, nichts hebt sich.", "<b>Benutzen und laden Sie das Handy ab sofort nicht mehr.</b> Ein aufgeblähter Akku kann Feuer fangen. Nicht drücken oder durchstechen; bringen Sie das Handy in eine Werkstatt."],
  ["Das Handy lädt normal, auch wenn das Kabel etwas bewegt wird.", "Schalten Sie das Handy aus und reinigen Sie die Ladebuchse vorsichtig mit einem Holzzahnstocher. Probieren Sie ein anderes gutes Kabel und Ladegerät. Bleibt es wackelig, muss die Buchse repariert werden."],

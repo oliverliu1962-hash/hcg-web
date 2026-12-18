@@ -71,6 +71,10 @@ h_batt_other: "On a laptop: Windows → run  powercfg /batteryreport  in Command
 h_batt_q: "Is the battery health “Normal” or 80% or more?",
 h_batt_bad: "battery health below 80% or “Service”",
 h_sum_n: "{n} of {t} tests done", h_copy: "Copy summary (to send to a technician)",
+h_os_dead: "{v} no longer receives security updates (Android 9's last security fix was January 2022, and Chrome stopped updating on it in 2025). Keep using it for simple things, but not for banking, payments, email or saved passwords. A browser that still updates (for example Firefox, if the Play Store offers it) lowers the risk a little; only a newer phone fixes it.",
+h_os_old: "{v} may no longer receive security updates. Check Settings → Security (or About phone) → “Android security patch level”: if that date is more than a year old, treat this phone as unsupported and avoid banking and payments on it.",
+h_ios_old: "{v} is old and may no longer receive security updates. Check Settings → General → Software Update; if no newer iOS is offered, this iPhone is no longer supported and should not be used for banking or payments.",
+h_os_short: "{v}: no longer up to date",
 hq: [
  ["The battery is not swollen: the screen and the back sit flat, nothing is lifting.", "<b>Stop using and charging the phone now.</b> A swollen battery can catch fire. Don't press or puncture it; take the phone to a repair shop."],
  ["The phone charges normally, even when the cable is moved a little.", "Turn the phone off and gently clean the charging port with a wooden toothpick. Try another good cable and charger. If it is still loose, the port needs repair."],
