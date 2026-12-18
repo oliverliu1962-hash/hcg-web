@@ -79,6 +79,15 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
  input[type=text],textarea{font-size:16px}.banner{font-size:15.5px}.q .opts{width:100%}.q .opts button{flex:1;padding:9px}
  .cmp{font-size:12.5px}}
 mark.chg{background:#ffd7d5;color:#b42318;font-weight:700;padding:0 2px;border-radius:3px}
+.hst{font-weight:700}.hst.pass{color:var(--green)}.hst.warn{color:var(--amber)}.hst.fail{color:var(--red)}.hst.na,.hst.info{color:var(--grey)}
+.hcard h3{font-size:17px}.hcard .row .btn{flex:0 0 auto}
+.ans button.yes{background:var(--green);color:#fff}.ans button.no{background:var(--red);color:#fff}
+.meter{height:14px;background:#e4e7ec;border-radius:7px;overflow:hidden;margin-top:8px}#hmeter{height:100%;width:0;background:var(--green);transition:width .06s}
+.hov{position:fixed;inset:0;z-index:9999;background:#111;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;background:var(--navy);color:#fff;font-weight:600}
+.hbar .btn{width:auto;padding:8px 18px}
+.hgrid{flex:1;display:grid;gap:2px;padding:2px}.hgrid i{background:#98a2b3;border-radius:3px}.hgrid i.on{background:#18794e}
+.hhint{margin:auto;background:rgba(127,127,127,.85);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600}
 .cmp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.05em;letter-spacing:.04em}
 </style>
 </head>
@@ -93,6 +102,7 @@ mark.chg{background:#ffd7d5;color:#b42318;font-weight:700;padding:0 2px;border-r
   <button data-s="link" data-t="tab_link"></button>
   <button data-s="mail" data-t="tab_mail"></button>
   <button data-s="phone" data-t="tab_phone"></button>
+  <button data-s="health" data-t="tab_health"></button>
   <button data-s="self" data-t="tab_self"></button>
   <button data-s="cmds" data-t="tab_cmds"></button>
   <button data-s="about" data-t="tab_about"></button>
@@ -151,6 +161,22 @@ mark.chg{background:#ffd7d5;color:#b42318;font-weight:700;padding:0 2px;border-r
   <div class="card"><h3 data-t="home_h"></h3><div class="muted" data-t="home_d"></div></div>
 </section>
 
+<section id="health">
+  <div class="card">
+    <h2 data-t="health_h"></h2>
+    <div class="muted" data-t="health_intro"></div>
+  </div>
+  <div class="card"><h3 data-t="sum_h"></h3><div id="hsum"></div></div>
+  <div id="hcards"></div>
+  <div class="card">
+    <h2 data-t="hq_h"></h2>
+    <div class="muted" data-t="hq_intro"></div>
+    <div id="hqs" style="margin-top:8px"></div>
+    <div id="hqOut"></div>
+  </div>
+  <div class="notice" data-t="h_limits"></div>
+</section>
+
 <section id="self">
   <div class="card">
     <h2 data-t="self_h"></h2>
@@ -175,7 +201,7 @@ mark.chg{background:#ffd7d5;color:#b42318;font-weight:700;padding:0 2px;border-r
   <div class="notice" data-t="limits"></div>
 </section>
 </main>
-<footer>Holistic Cybersecurity Guardian · Oliver Projects · HCG Web v0.4<br><span data-t="footer"></span></footer>
+<footer>Holistic Cybersecurity Guardian · Oliver Projects · HCG Web v0.5<br><span data-t="footer"></span></footer>
 
 <script>const I18N = {};</script>
 <script src="i18n/en.js"></script>
@@ -188,8 +214,19 @@ mark.chg{background:#ffd7d5;color:#b42318;font-weight:700;padding:0 2px;border-r
 <script src="i18n/it.js"></script>
 <script src="i18n/pt.js"></script>
 <script src="i18n/nl.js"></script>
+<script src="i18n/health_en.js"></script>
+<script src="i18n/health_zh.js"></script>
+<script src="i18n/health_ja.js"></script>
+<script src="i18n/health_ko.js"></script>
+<script src="i18n/health_fr.js"></script>
+<script src="i18n/health_de.js"></script>
+<script src="i18n/health_es.js"></script>
+<script src="i18n/health_it.js"></script>
+<script src="i18n/health_pt.js"></script>
+<script src="i18n/health_nl.js"></script>
 <script src="detect.js"></script>
 <script src="core.js"></script>
 <script src="app.js"></script>
+<script src="health.js"></script>
 </body>
 </html>

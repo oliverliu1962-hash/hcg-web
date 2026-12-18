@@ -1,0 +1,23 @@
+HCG Web v0.5: new "Health" tab (device health check) in 10 languages
+
+Upload to your GitHub repository  hcg-web  (Add file -> Upload files):
+
+ 1. Main folder (the top of hcg-web):   index.html, app.js, sw.js, health.js
+    (index.html, app.js and sw.js replace the old ones; health.js is new)
+
+ 2. The i18n folder: open the i18n folder in GitHub FIRST, then upload the
+    10 files  health_en.js ... health_nl.js  there.
+    (Don't put them in the main folder; the page would not find them.)
+
+ 3. Commit. After 1-2 minutes open https://oliverliu1962-hash.github.io/hcg-web/
+    The footer should say v0.5 and there is a new tab: 🩺 Health / 健康檢查.
+    If the phone still shows v0.4: close the HCG app completely and open it again
+    (it updates itself when online).
+
+Test on the iPhone and the Android phone:
+ - Speaker + microphone (automatic), Microphone (record 5 s), Speakers (left/right/sweep)
+ - Cameras (back/front), Touchscreen grid, Screen colours
+ - Motion sensors (iPhone asks for permission), GPS, Vibration (Android only), Battery
+ - Checklist at the bottom, then "Copy summary"
+The browser asks before using the microphone, camera, motion sensors or location.
+Nothing is recorded or uploaded.

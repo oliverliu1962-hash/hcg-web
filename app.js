@@ -150,7 +150,7 @@ $("osBar").addEventListener("click", e => {
 
 /* ---------------- full-version table ---------------- */
 function drawAbout() {
-  const rows = [["f_msg", 1, 1], ["f_link", 1, 1], ["f_mail", 1, 1], ["f_self", 1, 1], ["f_phone", 1, 1], ["f_scan", 0, 1], ["f_rat", 0, 1],
+  const rows = [["f_msg", 1, 1], ["f_link", 1, 1], ["f_mail", 1, 1], ["f_self", 1, 1], ["f_phone", 1, 1], ["f_health", 1, 0], ["f_scan", 0, 1], ["f_rat", 0, 1],
                 ["f_start", 0, 1], ["f_net", 0, 1], ["f_av", 0, 1], ["f_report", 0, 1], ["f_fix", 0, 1]];
   $("cmp").innerHTML = `<tr><th></th><th>${t("col_web")}</th><th>${t("col_user")}</th></tr>` +
     rows.map(([k, w, u]) => `<tr><td>${t(k)}</td><td>${w ? "✅" : "–"}</td><td>${u ? "✅" : "–"}</td></tr>`).join("") +
@@ -166,6 +166,7 @@ function applyLang() {
   document.title = t("title");
   $("langSel").value = lang;
   drawAbout(); drawSelf(); drawPhone(); drawCmds();
+  if (typeof drawHealth === "function") drawHealth();
   runMsg(); runUrl(); runMail($("mailIn").value);
 }
 $("langSel").innerHTML = LANGS.filter(l => I18N[l]).map(l => `<option value="${l}">${esc(I18N[l].name)}</option>`).join("");
@@ -176,6 +177,7 @@ $("nav").addEventListener("click", e => {
   const b = e.target.closest("button[data-s]"); if (!b) return;
   document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.s));
+  if (b.dataset.s !== "health" && typeof stopStreams === "function") stopStreams();
 });
 $("phoneBar").addEventListener("click", e => {const b = e.target.closest("button[data-p]"); if (!b) return; phoneOS = b.dataset.p; drawPhone()});
 $("msgBtn").onclick = runMsg;
