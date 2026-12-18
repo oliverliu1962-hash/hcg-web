@@ -1,8 +1,8 @@
-HCG Web v0.5.1
-- shows the real iOS version (iOS 26 and later)
-- motion test: clearer instruction, stops as soon as movement and tilt are both seen (up to 15 s)
+HCG Web v0.5.3 (includes v0.5.1 and v0.5.2)
+- warning on old systems: Android 9 or older (no security updates), Android 10-12 (check the security patch date), iOS 16 or older
+- real iOS version, clearer motion test, no Google Translate bar
 
 Upload:
  1. Main hcg-web folder (replace): index.html, sw.js, health.js
  2. Inside the i18n folder (replace): the 10 files health_en.js ... health_nl.js
-The footer then says v0.5.1.
+The footer then says v0.5.3.

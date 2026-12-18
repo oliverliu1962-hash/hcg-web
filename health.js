@@ -58,9 +58,17 @@ function deviceInfo() {
     [t("h_mem"), navigator.deviceMemory ? `≈ ${navigator.deviceMemory} GB` : t("h_hidden")],
     [t("h_net"), navigator.onLine ? t("h_online") + (navigator.connection && navigator.connection.effectiveType ? ` (${navigator.connection.effectiveType})` : "") : t("h_offline")],
     [t("h_secure"), window.isSecureContext ? "HTTPS ✓" : "✗"]];
+  // Old systems that no longer get security updates (Android 9: last patch January 2022; Chrome stopped at version 138).
+  let warn = "", m2;
+  if ((m2 = os.match(/^Android (\d+)/))) {
+    const v = +m2[1];
+    if (v <= 9) warn = t("h_os_dead", {v: os});
+    else if (v <= 12) warn = t("h_os_old", {v: os});
+  } else if ((m2 = os.match(/^i(?:Pad)?OS (\d+)/)) && +m2[1] <= 16) warn = t("h_ios_old", {v: os});
   $("hb_info").innerHTML = `<table class="kv">${rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>
+    ${warn ? `<div class="rec gap" style="border-color:var(--amber)">⚠️ ${warn}</div>` : ""}
     <div class="muted gap">${t("h_info_tip")}</div>`;
-  hSet("info", "info", "");
+  hSet("info", warn ? "warn" : "info", warn ? t("h_os_short", {v: os}) : "");
 }
 
 /* ---------------- 2. speaker + microphone together (automatic) ---------------- */
