@@ -1,5 +1,7 @@
-HCG Web v0.5.4: Firefox on Android always says "Android 10"; HCG now explains this instead of trusting it.
-Upload:
- 1. Main hcg-web folder (replace): index.html, sw.js, health.js
- 2. Inside the i18n folder (replace): the 10 files health_en.js ... health_nl.js
-The footer then says v0.5.4.
+HCG Web v0.5.5:
+ - Phones always fetch the newest files when online (no more waiting for an old version to clear).
+ - New link preview text: scam check + phone health check (防詐騙檢查＋手機健康檢查).
+Upload to the main hcg-web folder (replace): index.html, sw.js
+The footer then says v0.5.5.
+Note: LinkedIn/LINE may keep showing the old preview for links shared before; new shares get the new text.
+LinkedIn can be refreshed with its Post Inspector: https://www.linkedin.com/post-inspector/
