@@ -75,6 +75,8 @@ h_os_dead: "{v} já não recebe atualizações de segurança (a última correç�
 h_os_old: "{v} pode já não receber atualizações de segurança. Veja Definições → Segurança (ou Acerca do telefone) → «Nível de patch de segurança do Android»: se a data tiver mais de um ano, considere o telemóvel sem suporte e evite banco e pagamentos.",
 h_ios_old: "{v} é antigo e pode já não receber atualizações de segurança. Veja Definições → Geral → Atualização de software; se não houver um iOS mais recente, este iPhone já não tem suporte e não deve ser usado para banco ou pagamentos.",
 h_os_short: "{v}: já não está atualizado",
+h_ff_hidden: "Por privacidade, o Firefox indica sempre «Android 10» aos sites, por isso a versão real pode ser mais antiga; a data do patch de segurança nas Definições é a que conta.",
+h_os_check: "{v}: verifique a data do patch de segurança",
 hq: [
  ["A bateria não está inchada: o ecrã e a traseira estão planos, nada se levanta.", "<b>Pare já de usar e carregar o telemóvel.</b> Uma bateria inchada pode pegar fogo. Não a pressione nem a fure; leve o telemóvel a uma loja de reparação."],
  ["O telemóvel carrega normalmente, mesmo mexendo um pouco no cabo.", "Desligue o telemóvel e limpe com cuidado a porta de carregamento com um palito de madeira. Experimente outro bom cabo e carregador. Se continuar solta, a porta precisa de reparação."],

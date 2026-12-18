@@ -75,6 +75,8 @@ h_os_dead: "{v} krijgt geen beveiligingsupdates meer (de laatste beveiligingspat
 h_os_old: "{v} krijgt mogelijk geen beveiligingsupdates meer. Kijk bij Instellingen → Beveiliging (of Over de telefoon) → ‘Niveau Android-beveiligingspatch’: is die datum ouder dan een jaar, beschouw de telefoon dan als niet meer ondersteund en gebruik hem niet voor bankieren en betalingen.",
 h_ios_old: "{v} is oud en krijgt mogelijk geen beveiligingsupdates meer. Kijk bij Instellingen → Algemeen → Software-update; wordt er geen nieuwere iOS aangeboden, dan wordt deze iPhone niet meer ondersteund en hoort hij niet gebruikt te worden voor bankieren of betalingen.",
 h_os_short: "{v}: niet meer bijgewerkt",
+h_ff_hidden: "Voor privacy meldt Firefox websites altijd ‘Android 10’, dus de echte versie kan ouder zijn; de datum van de beveiligingspatch in Instellingen is leidend.",
+h_os_check: "{v}: controleer de datum van de beveiligingspatch",
 hq: [
  ["De batterij is niet opgezwollen: scherm en achterkant liggen vlak, er komt niets omhoog.", "<b>Stop nu met gebruiken en opladen.</b> Een opgezwollen batterij kan vlam vatten. Niet indrukken of doorprikken; breng de telefoon naar een reparatiewinkel."],
  ["De telefoon laadt normaal op, ook als de kabel een beetje beweegt.", "Zet de telefoon uit en maak de laadpoort voorzichtig schoon met een houten tandenstoker. Probeer een andere goede kabel en lader. Blijft het los, dan moet de poort gerepareerd worden."],

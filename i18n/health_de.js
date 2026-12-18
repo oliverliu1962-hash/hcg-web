@@ -75,6 +75,8 @@ h_os_dead: "{v} bekommt keine Sicherheitsupdates mehr (die letzte Sicherheitskor
 h_os_old: "{v} bekommt möglicherweise keine Sicherheitsupdates mehr. Prüfen Sie Einstellungen → Sicherheit (oder Über das Telefon) → „Stand der Android-Sicherheitsupdates“: Ist das Datum älter als ein Jahr, gilt das Handy als nicht mehr unterstützt; dann kein Onlinebanking und keine Zahlungen darauf.",
 h_ios_old: "{v} ist alt und bekommt möglicherweise keine Sicherheitsupdates mehr. Prüfen Sie Einstellungen → Allgemein → Softwareupdate; wird kein neueres iOS angeboten, wird dieses iPhone nicht mehr unterstützt und sollte nicht für Onlinebanking oder Zahlungen dienen.",
 h_os_short: "{v}: nicht mehr aktuell",
+h_ff_hidden: "Firefox meldet Websites aus Datenschutzgründen immer „Android 10“; die echte Version kann älter sein. Maßgeblich ist das Datum des Sicherheitsupdates in den Einstellungen.",
+h_os_check: "{v}: Datum des Sicherheitsupdates prüfen",
 hq: [
  ["Der Akku ist nicht aufgebläht: Bildschirm und Rückseite liegen flach, nichts hebt sich.", "<b>Benutzen und laden Sie das Handy ab sofort nicht mehr.</b> Ein aufgeblähter Akku kann Feuer fangen. Nicht drücken oder durchstechen; bringen Sie das Handy in eine Werkstatt."],
  ["Das Handy lädt normal, auch wenn das Kabel etwas bewegt wird.", "Schalten Sie das Handy aus und reinigen Sie die Ladebuchse vorsichtig mit einem Holzzahnstocher. Probieren Sie ein anderes gutes Kabel und Ladegerät. Bleibt es wackelig, muss die Buchse repariert werden."],

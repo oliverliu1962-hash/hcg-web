@@ -75,6 +75,8 @@ h_os_dead: "{v} non riceve più aggiornamenti di sicurezza (l'ultima patch di An
 h_os_old: "{v} potrebbe non ricevere più aggiornamenti di sicurezza. Controlla Impostazioni → Sicurezza (o Info telefono) → «Livello patch di sicurezza Android»: se la data ha più di un anno, considera il telefono non più supportato ed evita banca e pagamenti.",
 h_ios_old: "{v} è vecchio e potrebbe non ricevere più aggiornamenti di sicurezza. Controlla Impostazioni → Generali → Aggiornamento software; se non c'è un iOS più recente, questo iPhone non è più supportato e non va usato per banca o pagamenti.",
 h_os_short: "{v}: non più aggiornato",
+h_ff_hidden: "Per la privacy, Firefox comunica sempre «Android 10» ai siti, quindi la versione reale può essere più vecchia; fa fede la data della patch di sicurezza nelle Impostazioni.",
+h_os_check: "{v}: controlla la data della patch di sicurezza",
 hq: [
  ["La batteria non è gonfia: schermo e retro sono piatti, nulla si solleva.", "<b>Smetti subito di usare e caricare il telefono.</b> Una batteria gonfia può prendere fuoco. Non premerla né forarla; porta il telefono in un centro riparazioni."],
  ["Il telefono si carica normalmente, anche muovendo un po' il cavo.", "Spegni il telefono e pulisci delicatamente la porta di ricarica con uno stuzzicadenti di legno. Prova un altro cavo e caricatore buoni. Se resta allentata, la porta va riparata."],

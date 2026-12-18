@@ -75,6 +75,8 @@ h_os_dead: "{v} ya no recibe actualizaciones de seguridad (el último parche de 
 h_os_old: "{v} puede que ya no reciba actualizaciones de seguridad. Mire Ajustes → Seguridad (o Información del teléfono) → «Nivel del parche de seguridad de Android»: si la fecha tiene más de un año, considere el teléfono sin soporte y evite la banca y los pagos en él.",
 h_ios_old: "{v} es antiguo y puede que ya no reciba actualizaciones de seguridad. Mire Ajustes → General → Actualización de software; si no se ofrece un iOS más nuevo, este iPhone ya no tiene soporte y no debe usarse para banca ni pagos.",
 h_os_short: "{v}: ya no está al día",
+h_ff_hidden: "Por privacidad, Firefox siempre indica «Android 10» a los sitios web, así que la versión real puede ser más antigua; la fecha del parche de seguridad en Ajustes es la que vale.",
+h_os_check: "{v}: revise la fecha del parche de seguridad",
 hq: [
  ["La batería no está hinchada: la pantalla y la parte trasera están planas, nada se levanta.", "<b>Deje de usar y cargar el teléfono ahora mismo.</b> Una batería hinchada puede incendiarse. No la presione ni la perfore; lleve el teléfono a un taller de reparación."],
  ["El teléfono carga con normalidad, aunque se mueva un poco el cable.", "Apague el teléfono y limpie con cuidado el puerto de carga con un palillo de madera. Pruebe otro cable y cargador buenos. Si sigue flojo, hay que reparar el puerto."],

@@ -75,6 +75,8 @@ h_os_dead: "{v} no longer receives security updates (Android 9's last security f
 h_os_old: "{v} may no longer receive security updates. Check Settings → Security (or About phone) → “Android security patch level”: if that date is more than a year old, treat this phone as unsupported and avoid banking and payments on it.",
 h_ios_old: "{v} is old and may no longer receive security updates. Check Settings → General → Software Update; if no newer iOS is offered, this iPhone is no longer supported and should not be used for banking or payments.",
 h_os_short: "{v}: no longer up to date",
+h_ff_hidden: "Firefox always reports “Android 10” to websites for privacy, so the real version may be older; the security patch date in Settings tells the truth.",
+h_os_check: "{v}: check the security patch date",
 hq: [
  ["The battery is not swollen: the screen and the back sit flat, nothing is lifting.", "<b>Stop using and charging the phone now.</b> A swollen battery can catch fire. Don't press or puncture it; take the phone to a repair shop."],
  ["The phone charges normally, even when the cable is moved a little.", "Turn the phone off and gently clean the charging port with a wooden toothpick. Try another good cable and charger. If it is still loose, the port needs repair."],
