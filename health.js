@@ -48,6 +48,9 @@ function deviceInfo() {
   else if ((m = ua.match(/CriOS\/([\d.]+)/)) || (m = ua.match(/Chrome\/([\d.]+)/))) br = "Chrome " + m[1].split(".")[0];
   else if ((m = ua.match(/FxiOS\/([\d.]+)/)) || (m = ua.match(/Firefox\/([\d.]+)/))) br = "Firefox " + m[1].split(".")[0];
   else if ((m = ua.match(/Version\/([\d.]+).*Safari/))) br = "Safari " + m[1];
+  // Since iOS 26 Safari reports a frozen "OS 18_x"; the real system version then equals the Safari version.
+  const sv = ua.match(/Version\/(\d+)(?:\.(\d+))?.*Safari/);
+  if (isIOS && sv && +sv[1] >= 26 && /OS 18[_.]/.test(ua)) os = (/iPad/.test(ua) ? "iPadOS " : "iOS ") + sv[1] + (sv[2] ? "." + sv[2] : "");
   const rows = [[t("h_os"), os], [t("h_browser"), br],
     [t("h_screen"), `${screen.width} × ${screen.height} (×${(window.devicePixelRatio || 1).toFixed(1)})`],
     [t("h_touch"), navigator.maxTouchPoints ? t("h_touch_n", {n: navigator.maxTouchPoints}) : t("none")],
