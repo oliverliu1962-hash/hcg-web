@@ -284,7 +284,7 @@ async function motionTest() {
       }
     }
   } catch (e) {hSet("motion", "na", errText(e)); return}
-  out.innerHTML = `<div class="muted">${t("h_motion_do")}</div><div class="ev" id="hmv">…</div>`;
+  out.innerHTML = `<div class="muted">${t("h_motion_do")}</div><div class="ev" id="hmv">…</div><div class="ev" id="hmv2"></div>`;
   const acc = {min: 1e9, max: -1e9, n: 0}, ori = {bmin: 1e9, bmax: -1e9, gmin: 1e9, gmax: -1e9, n: 0};
   let heading = null;
   const onM = e => {
@@ -301,7 +301,14 @@ async function motionTest() {
   };
   addEventListener("devicemotion", onM); addEventListener("deviceorientation", onO);
   addEventListener("deviceorientationabsolute", onO);
-  await sleep(9000);
+  // stop early once both movement and tilt were seen (up to 15 s)
+  const end = performance.now() + 15000;
+  while (performance.now() < end) {
+    const mv = acc.n && acc.max - acc.min > 3, tl = ori.n && (ori.bmax - ori.bmin > 15 || ori.gmax - ori.gmin > 15);
+    const el = $("hmv2"); if (el) el.textContent = `${t("h_accel")}: ${mv ? "✓" : "…"} · ${t("h_gyro")}: ${tl ? "✓" : "…"}`;
+    if (mv && tl) break;
+    await sleep(250);
+  }
   removeEventListener("devicemotion", onM); removeEventListener("deviceorientation", onO);
   removeEventListener("deviceorientationabsolute", onO);
   const moved = acc.n && acc.max - acc.min > 3, turned = ori.n && (ori.bmax - ori.bmin > 15 || ori.gmax - ori.gmin > 15);

@@ -1,3 +1,8 @@
-HCG Web v0.5.1: shows the real iOS version (iOS 26 and later).
-Upload these 3 files to the main hcg-web folder (replace): index.html, sw.js, health.js
+HCG Web v0.5.1
+- shows the real iOS version (iOS 26 and later)
+- motion test: clearer instruction, stops as soon as movement and tilt are both seen (up to 15 s)
+
+Upload:
+ 1. Main hcg-web folder (replace): index.html, sw.js, health.js
+ 2. Inside the i18n folder (replace): the 10 files health_en.js ... health_nl.js
 The footer then says v0.5.1.
